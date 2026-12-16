@@ -1,0 +1,109 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DaftarSumber from '../../components/DaftarSumber.astro';
+import Pembanding from '../../components/Pembanding.astro';
+import Foto from '../../components/Foto.astro';
+import { data, type Situs } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const { situs } = await data();
+  return situs.map((s) => ({ params: { slug: s.id }, props: { s } }));
+}
+interface Props {
+  s: Situs;
+}
+const { s } = Astro.props;
+const { periodeById } = await data();
+const { Content } = await render(s);
+const [lat, lon] = s.data.koordinat;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Place',
+  name: s.data.nama,
+  description: s.data.ringkas,
+  url: new URL(`/situs/${s.id}`, Astro.site).href,
+  geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: `Kecamatan ${s.data.kecamatan}`,
+    addressRegion: 'Bali',
+    addressCountry: 'ID',
+  },
+};
+---
+
+<Base judul={s.data.nama} deskripsi={s.data.ringkas} jenisOg="article" jsonLd={jsonLd}>
+  <article class="baca">
+    <p class="label"><a href="/peta">Peta situs</a> · Kecamatan {s.data.kecamatan}</p>
+    <h1>{s.data.nama}</h1>
+    <p class="ringkas">{s.data.ringkas}</p>
+    <dl class="fakta">
+      <dt>Periode</dt>
+      <dd>
+        {
+          s.data.periodeTerkait.map((p, i) => (
+            <>{i > 0 && ', '}<a href={`/periode/${p}`}>{periodeById.get(p)!.data.judul}</a></>
+          ))
+        }
+      </dd>
+      <dt>Kondisi</dt>
+      <dd>{s.data.masihAda ? 'Masih dapat dikunjungi' : 'Tidak tersisa secara fisik / hanya lokasi'}</dd>
+      <dt>Koordinat</dt>
+      <dd>
+        <a href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`} rel="noopener">
+          {lat.toFixed(4)}, {lon.toFixed(4)}
+        </a>
+        {s.data.koordinatPerkiraan && <span class="kecil"> (perkiraan dari alamat/wilayah, belum dicek di lapangan)</span>}
+      </dd>
+    </dl>
+
+    {
+      s.data.fotoDulu && s.data.fotoSekarang ? (
+        <Pembanding nama={s.data.nama} dulu={s.data.fotoDulu} sekarang={s.data.fotoSekarang} sebanding={s.data.sudutSebanding} />
+      ) : s.data.fotoDulu ? (
+        <Foto foto={s.data.fotoDulu} label="Dulu" />
+      ) : (
+        s.data.fotoSekarang && <Foto foto={s.data.fotoSekarang} label="Sekarang" />
+      )
+    }
+
+    <div class="prosa">
+      <Content />
+    </div>
+    <p><a href={`/peta?periode=${s.data.periodeTerkait[0]}`}>Lihat situs lain dari periode yang sama di peta</a></p>
+    <DaftarSumber sumber={s.data.sumber} />
+  </article>
+</Base>
+
+<style>
+  .ringkas {
+    font-size: var(--fs-intisari);
+    line-height: 1.6;
+  }
+  .fakta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.25rem;
+    font-size: 1rem;
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--garis);
+    border-radius: var(--radius);
+  }
+  dt {
+    color: var(--abu);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 30rem) {
+    .fakta {
+      grid-template-columns: 1fr;
+    }
+    dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

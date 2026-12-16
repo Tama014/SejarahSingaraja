@@ -1,0 +1,44 @@
+periode: bali-kuno
+soal:
+  - pertanyaan: "Apa sebutan lama untuk wilayah Bali Utara dalam penulisan sejarah Kerajaan Buleleng?"
+    opsi: ["Den Bukit", "Bali Aga", "Gumi Gelgel", "Nusa Penida"]
+    jawaban: 0
+    pembahasan: "Bali Utara disebut Den Bukit karena letaknya di seberang deretan gunung dari Bali Selatan."
+    rujukanPeriode: bali-kuno
+    bagian: wilayah-di-seberang-bukit
+  - pertanyaan: "Di atas bahan apa prasasti-prasasti dari Desa Sembiran ditulis?"
+    opsi: ["Daun lontar", "Lempeng tembaga", "Batu andesit", "Kulit kayu"]
+    jawaban: 1
+    pembahasan: "Desa Sembiran menyimpan sepuluh prasasti yang ditulis di atas lempeng tembaga."
+    rujukanPeriode: bali-kuno
+    bagian: prasasti-sembiran-dan-desa-julah
+  - pertanyaan: "Kepada siapa isi prasasti Sembiran ditujukan?"
+    opsi: ["Raja Gelgel", "Pedagang Bugis", "Para tetua desa Julah", "Pejabat Belanda"]
+    jawaban: 2
+    pembahasan: "Prasasti Sembiran ditujukan kepada para tetua desa Julah, desa tetangga di pesisir timur laut Buleleng."
+    rujukanPeriode: bali-kuno
+    bagian: prasasti-sembiran-dan-desa-julah
+  - pertanyaan: "Mengapa sebagian penduduk pesisir Julah pindah ke arah gunung, menurut kajian yang merujuk prasasti?"
+    opsi: ["Menghindari banjir bandang", "Menghindari serangan dari laut", "Mencari lahan sawah baru", "Diperintah raja Gelgel"]
+    jawaban: 1
+    pembahasan: "Penduduk pindah sekitar satu kilometer ke arah gunung untuk menghindari serangan dari laut. Ini menunjukkan pesisir saat itu ramai tetapi rawan."
+    rujukanPeriode: bali-kuno
+    bagian: prasasti-sembiran-dan-desa-julah
+  - pertanyaan: "Tiga desa pesisir mana yang diduga para arkeolog pernah menjadi satu kawasan pelabuhan kuno?"
+    opsi: ["Julah, Sembiran, dan Pacung", "Panji, Sukasada, dan Beratan", "Sangsit, Jagaraga, dan Kubutambahan", "Lovina, Kalibukbuk, dan Kaliasem"]
+    jawaban: 0
+    pembahasan: "Julah, Sembiran, dan Pacung di Kecamatan Tejakula diduga dulu menjadi kawasan pelabuhan kuno. Detailnya masih terus diteliti."
+    rujukanPeriode: bali-kuno
+    bagian: pelabuhan-kuno-di-pesisir-timur-laut
+  - pertanyaan: "Peninggalan apa yang ditemukan di wilayah Desa Pedawa?"
+    opsi: ["Benteng Belanda", "Sarkofagus dan megalit", "Prasasti lempeng emas", "Kapal karam"]
+    jawaban: 1
+    pembahasan: "Di Pedawa ditemukan sarkofagus (peti mayat dari batu) dan megalit. Ini tanda wilayah Buleleng sudah dihuni sejak sangat lama."
+    rujukanPeriode: bali-kuno
+    bagian: desa-bali-aga-di-pegunungan
+  - pertanyaan: "Menurut salah satu versi cerita rakyat, nama Buleleng berasal dari apa?"
+    opsi: ["Nama seorang raja Majapahit", "Nama sebuah kapal", "Nama tumbuhan yang banyak tumbuh di sana", "Nama sungai di Singaraja"]
+    jawaban: 2
+    pembahasan: "Dalam satu versi legenda, nama Buleleng diambil dari tumbuhan buleleng. Ini cerita rakyat, belum dipastikan oleh sumber tertulis kuno."
+    rujukanPeriode: bali-kuno
+    bagian: asal-nama-buleleng

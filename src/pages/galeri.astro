@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Pembanding from '../components/Pembanding.astro';
+import { data } from '../lib/data';
+const { situs } = await data();
+const pasangan = situs.filter((s) => s.data.fotoDulu && s.data.fotoSekarang);
+---
+
+<Base
+  judul="Galeri dulu dan sekarang"
+  deskripsi="Perbandingan foto arsip dan foto terkini situs-situs sejarah di Buleleng, dengan sumber dan lisensi setiap foto."
+>
+  <div class="baca">
+    <h1>Galeri dulu dan sekarang</h1>
+    <p>
+      Bandingkan rupa sebuah tempat dulu dan sekarang. Bila kedua foto diambil dari sudut yang hampir sama, geser
+      pembatasnya dengan tetikus, jari, atau tombol panah. Pasangan lain ditampilkan berdampingan. Setiap foto
+      mencantumkan tahun, sumber, dan lisensinya.
+    </p>
+
+    {
+      pasangan.length ? (
+        pasangan.map((s, i) => (
+          <section>
+            <h2>
+              <a href={`/situs/${s.id}`}>{s.data.nama}</a>
+            </h2>
+            <Pembanding nama={s.data.nama} dulu={s.data.fotoDulu!} sekarang={s.data.fotoSekarang!} sebanding={s.data.sudutSebanding} utama={i === 0} />
+          </section>
+        ))
+      ) : (
+        <div class="kartu">
+          <h2>Foto sedang dikurasi</h2>
+          <p>
+            Belum ada pasangan foto di sini. Foto arsip baru dipasang setelah lisensinya diperiksa satu per satu.
+            Sementara itu, jelajahi situs-situsnya lewat <a href="/peta">peta</a>.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .kartu h2 {
+    margin-top: 0;
+  }
+</style>

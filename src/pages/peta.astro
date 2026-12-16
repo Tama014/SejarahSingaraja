@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Peta from '../components/Peta.astro';
+import { data } from '../lib/data';
+const { situs, periode } = await data();
+---
+
+<Base
+  animasi={false}
+  judul="Peta situs sejarah"
+  deskripsi="Peta interaktif situs sejarah di Kabupaten Buleleng: Jagaraga, Sukasada, Desa Panji, Pelabuhan Buleleng, dan lainnya, dapat disaring per periode."
+>
+  <h1>Peta situs sejarah Buleleng</h1>
+  <p class="baca">
+    Klik penanda untuk melihat ringkasan situs. Pilih periode untuk menyaring; pilihan tersimpan di alamat halaman
+    sehingga bisa dibagikan. Daftar situs di bawah peta memuat isi yang sama dan tetap bisa dipakai tanpa peta.
+  </p>
+  <Peta situs={situs} periode={periode} />
+</Base>

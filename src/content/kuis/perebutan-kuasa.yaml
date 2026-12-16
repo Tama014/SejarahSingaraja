@@ -1,0 +1,44 @@
+periode: perebutan-kuasa
+soal:
+  - pertanyaan: "Mengapa keputusan Anglurah Panji Bali mengangkat dua putranya menjadi raja memicu masalah?"
+    opsi: ["Keduanya tidak mau menjadi raja", "Masing-masing ingin menjadi raja tunggal Buleleng", "Rakyat menolak keduanya", "Belanda melarangnya"]
+    jawaban: 1
+    pembahasan: "Anglurah Panji memerintah dari Sukasada dan Anglurah Jelantik dari Singaraja. Keduanya sama-sama ingin menjadi raja tunggal."
+    rujukanPeriode: perebutan-kuasa
+    bagian: kerajaan-dibagi-dua
+  - pertanyaan: "Kerajaan mana yang mengirim punggawa Gusti Lanang Dauh untuk memperkeruh hubungan dua raja Buleleng?"
+    opsi: ["Gelgel", "Bangli", "Karangasem", "Tabanan"]
+    jawaban: 2
+    pembahasan: "Karangasem melihat peluang dari perpecahan Buleleng dan mengirim Gusti Lanang Dauh, punggawa ahli siasat."
+    rujukanPeriode: perebutan-kuasa
+    bagian: campur-tangan-karangasem-dan-mengwi
+  - pertanyaan: "Apa arti nama Perang Semeton Kalih?"
+    opsi: ["Perang dua saudara", "Perang dua kerajaan laut", "Perang melawan Belanda", "Perang di tepi danau"]
+    jawaban: 0
+    pembahasan: "Semeton Kalih berarti dua saudara. Perang ini terjadi antara dua raja bersaudara, Anglurah Panji dan Anglurah Jelantik."
+    rujukanPeriode: perebutan-kuasa
+    bagian: perang-semeton-kalih-1765
+  - pertanyaan: "Di tempat yang kini bernama apa Anglurah Panji gugur dalam Perang Semeton Kalih?"
+    opsi: ["Jagaraga", "Beratan", "Sangsit", "Tukadmungga"]
+    jawaban: 1
+    pembahasan: "Anglurah Panji gugur di perbatasan Sukasada dan Singaraja, tempat yang kini bernama Beratan."
+    rujukanPeriode: perebutan-kuasa
+    bagian: perang-semeton-kalih-1765
+  - pertanyaan: "Apa sebutan orang Bali untuk banjir bandang besar yang melanda Buleleng?"
+    opsi: ["Puputan", "Tawan karang", "Blabar agung", "Catus patha"]
+    jawaban: 2
+    pembahasan: "Banjir bandang besar disebut blabar agung. Banjir ini melanda Buleleng pada Oktober 1818."
+    rujukanPeriode: perebutan-kuasa
+    bagian: banjir-bandang-22-oktober-1818
+  - pertanyaan: "Menurut nota C.J. Grader, apa penyebab banjir bandang tahun 1818?"
+    opsi: ["Danau Tamblingan meluap setelah Bukit Lesung longsor", "Gunung Batur meletus", "Tsunami dari Laut Bali", "Bendungan buatan Belanda jebol"]
+    jawaban: 0
+    pembahasan: "Bukit Lesung longsor sehingga Danau Tamblingan meluap. Air bah lalu menerjang Buleleng."
+    rujukanPeriode: perebutan-kuasa
+    bagian: banjir-bandang-22-oktober-1818
+  - pertanyaan: "Istana mana yang hancur dalam banjir 1818 dan tidak dibangun kembali oleh kerajaan?"
+    opsi: ["Puri Singaraja", "Puri Kanginan", "Puri Sukasada", "Puri Anyar Sukasada"]
+    jawaban: 2
+    pembahasan: "Puri Sukasada hancur dan tidak dibangun lagi. Puri Singaraja dibangun kembali dengan nama Puri Buleleng."
+    rujukanPeriode: perebutan-kuasa
+    bagian: banjir-bandang-22-oktober-1818

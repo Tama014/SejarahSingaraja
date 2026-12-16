@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Kuis from '../../components/Kuis.svelte';
+import { data, type Periode } from '../../lib/data';
+import { siapkanSoal } from '../../lib/kuis';
+
+export async function getStaticPaths() {
+  const { periode } = await data();
+  return periode.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+interface Props {
+  p: Periode;
+}
+const { p } = Astro.props;
+const { kuisDi, periodeById } = await data();
+const soal = siapkanSoal([kuisDi(p.id)], periodeById);
+---
+
+<Base
+  judul={`Kuis: ${p.data.judul}`}
+  deskripsi={`Kuis pilihan ganda ${soal.length} soal tentang periode ${p.data.judul} (${p.data.labelTahun}), lengkap dengan pembahasan.`}
+>
+  <p class="label"><a href="/kuis">Kuis</a> · Periode {p.data.urutan} · {p.data.labelTahun}</p>
+  <h1>Kuis: {p.data.judul}</h1>
+  <p class="baca kecil">
+    Belum membaca? <a href={`/periode/${p.id}`}>Baca artikel periode ini dulu</a>.
+  </p>
+  <Kuis client:visible soal={soal} kunci={p.id} />
+  <noscript><p class="kartu">Kuis membutuhkan JavaScript. Aktifkan JavaScript di peramban untuk mengerjakannya.</p></noscript>
+</Base>

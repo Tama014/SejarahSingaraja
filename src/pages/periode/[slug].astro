@@ -1,0 +1,187 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Intisari from '../../components/Intisari.astro';
+import DaftarSumber from '../../components/DaftarSumber.astro';
+import Pembatas from '../../components/Pembatas.astro';
+import { data, type Periode } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const { periode } = await data();
+  return periode.map((p, i) => ({
+    params: { slug: p.id },
+    props: { p, sebelum: periode[i - 1], sesudah: periode[i + 1] },
+  }));
+}
+
+interface Props {
+  p: Periode;
+  sebelum?: Periode;
+  sesudah?: Periode;
+}
+const { p, sebelum, sesudah } = Astro.props;
+const { tokohDi, situsDi, kuisDi } = await data();
+const { Content } = await render(p);
+const tokoh = tokohDi(p.id);
+const situs = situsDi(p.id);
+const jumlahSoal = kuisDi(p.id).data.soal.length;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: p.data.judul,
+  description: p.data.intisari,
+  inLanguage: 'id',
+  url: new URL(`/periode/${p.id}`, Astro.site).href,
+  isPartOf: { '@type': 'WebSite', name: 'Sejarah Buleleng', url: Astro.site?.href },
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  citation: p.data.sumber.map((s) => s.url ?? s.judul),
+};
+---
+
+<Base judul={p.data.judul} deskripsi={p.data.intisari} jenisOg="article" jsonLd={jsonLd}>
+  <article class="baca">
+    <p class="label">Periode {p.data.urutan} dari 7 · {p.data.labelTahun}</p>
+    <h1>{p.data.judul}</h1>
+    <Intisari teks={p.data.intisari} />
+
+    <div class="prosa">
+      <Content />
+    </div>
+
+    <Pembatas />
+
+    <section aria-labelledby="terkait">
+      <h2 id="terkait">Terkait periode ini</h2>
+      <div class="terkait">
+        <div>
+          <h3>Tokoh</h3>
+          {
+            tokoh.length ? (
+              <ul>
+                {tokoh.map((t) => (
+                  <li>
+                    <a href={`/tokoh/${t.id}`}>{t.data.nama}</a>
+                    <span class="kecil"> · {t.data.peran}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="kecil">Belum ada profil tokoh untuk periode ini.</p>
+            )
+          }
+        </div>
+        <div>
+          <h3>Situs</h3>
+          <ul>
+            {
+              situs.map((s) => (
+                <li>
+                  <a href={`/situs/${s.id}`}>{s.data.nama}</a>
+                  <span class="kecil"> · Kec. {s.data.kecamatan}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p><a href={`/peta?periode=${p.id}`}>Lihat situs periode ini di peta</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kartu ajakan-kuis" aria-labelledby="judul-kuis">
+      <h2 id="judul-kuis">Uji pemahaman</h2>
+      <p>{jumlahSoal} soal tentang periode ini, lengkap dengan pembahasan.</p>
+      <p class="kecil" data-skor-terbaik={p.id} hidden></p>
+      <a class="tombol" href={`/kuis/${p.id}`}>Mulai kuis periode ini</a>
+    </section>
+
+    <DaftarSumber sumber={p.data.sumber} />
+
+    <nav class="sebelum-sesudah" aria-label="Periode lain">
+      {
+        sebelum ? (
+          <a href={`/periode/${sebelum.id}`} rel="prev">
+            <span class="label">← Periode sebelumnya</span>
+            <span class="judul">{sebelum.data.judul}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        sesudah && (
+          <a href={`/periode/${sesudah.id}`} rel="next" class="kanan">
+            <span class="label">Periode berikutnya →</span>
+            <span class="judul">{sesudah.data.judul}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<script>
+  // Menampilkan skor terbaik pengguna sendiri dari localStorage; diam saja bila penyimpanan diblokir.
+  document.querySelectorAll<HTMLElement>('[data-skor-terbaik]').forEach((el) => {
+    try {
+      const t = JSON.parse(localStorage.getItem(`kuis-buleleng:${el.dataset.skorTerbaik}`) ?? 'null')?.terbaik;
+      if (t) {
+        el.textContent = `Skor terbaik Anda: ${t.skor} dari ${t.total}.`;
+        el.hidden = false;
+      }
+    } catch {}
+  });
+</script>
+
+<style>
+  .terkait {
+    display: grid;
+    gap: 0 2rem;
+  }
+  @media (min-width: 40rem) {
+    .terkait {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .terkait h3 {
+    margin-top: 0.5rem;
+  }
+  .terkait ul {
+    padding-left: 1.2rem;
+    font-size: 1rem;
+  }
+  .terkait li {
+    margin-bottom: 0.45em;
+  }
+  .ajakan-kuis {
+    margin-top: 2.5rem;
+  }
+  .ajakan-kuis h2 {
+    margin-top: 0;
+  }
+  .sebelum-sesudah {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--garis);
+    padding-top: 1.5rem;
+  }
+  .sebelum-sesudah a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+    padding: 0.5rem 0;
+  }
+  .sebelum-sesudah .kanan {
+    text-align: right;
+    grid-column: 2;
+  }
+  .sebelum-sesudah .judul {
+    font: 600 1.05rem/1.35 var(--font-judul);
+  }
+  .sebelum-sesudah a:hover .judul {
+    text-decoration: underline;
+  }
+</style>

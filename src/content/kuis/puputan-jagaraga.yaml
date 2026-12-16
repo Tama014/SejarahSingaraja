@@ -1,0 +1,50 @@
+periode: puputan-jagaraga
+soal:
+  - pertanyaan: "Apa yang dimaksud dengan hak tawan karang?"
+    opsi: ["Hak raja atas kapal karam beserta muatannya di perairannya", "Hak rakyat menangkap ikan di karang", "Hak Belanda memungut pajak pelabuhan", "Hak raja menahan tawanan perang"]
+    jawaban: 0
+    pembahasan: "Tawan karang adalah hak raja Bali atas kapal yang karam di perairannya beserta muatannya. Belanda menuntut hak ini dihapus."
+    rujukanPeriode: puputan-jagaraga
+    bagian: akar-masalah-hak-tawan-karang
+  - pertanyaan: "Apa yang dijadikan Belanda sebagai alasan untuk menyerang Buleleng?"
+    opsi: ["Buleleng menolak menghapus hak tawan karang", "Buleleng menyerang Batavia", "Buleleng bersekutu dengan Inggris", "Buleleng menolak menjual beras"]
+    jawaban: 0
+    pembahasan: "Penolakan Buleleng menghapus hak tawan karang dijadikan alasan Belanda untuk menyerang."
+    rujukanPeriode: puputan-jagaraga
+    bagian: akar-masalah-hak-tawan-karang
+  - pertanyaan: "Siapa patih Buleleng yang memimpin perlawanan terhadap Belanda?"
+    opsi: ["I Gusti Ngurah Rai", "I Gusti Ketut Jelantik", "I Gusti Ketut Pudja", "Gusti Lanang Dauh"]
+    jawaban: 1
+    pembahasan: "I Gusti Ketut Jelantik adalah patih Buleleng. Ia menolak tuntutan Belanda dan memimpin perlawanan dari Jagaraga."
+    rujukanPeriode: puputan-jagaraga
+    bagian: perang-buleleng-1846
+  - pertanyaan: "Setelah Singaraja jatuh pada 1846, ke desa mana Jelantik memindahkan markas perlawanan?"
+    opsi: ["Sukasada", "Panji", "Jagaraga", "Sembiran"]
+    jawaban: 2
+    pembahasan: "Jelantik memindahkan markas ke Jagaraga, sekitar 11 kilometer di timur Singaraja, dan membangun benteng di sana."
+    rujukanPeriode: puputan-jagaraga
+    bagian: benteng-jagaraga
+  - pertanyaan: "Siapa istri Patih Jelantik yang ikut memimpin perlawanan di Jagaraga?"
+    opsi: ["Nyoman Rai Srimben", "Dewa Agung Istri Kanya", "Jero Jempiring", "Si Luh Pasek"]
+    jawaban: 2
+    pembahasan: "Jero Jempiring mengoordinasi pasukan pecalang dan mengatur pertempuran di sekitar Pura Dalem Jagaraga."
+    rujukanPeriode: puputan-jagaraga
+    bagian: benteng-jagaraga
+  - pertanyaan: "Bagaimana hasil serangan Belanda ke Jagaraga pada 1848?"
+    opsi: ["Belanda menang dan Jelantik ditawan", "Belanda berhasil dipukul mundur", "Kedua pihak berdamai tanpa perang", "Jagaraga dibakar habis"]
+    jawaban: 1
+    pembahasan: "Pada 1848 Belanda dipukul mundur dengan sekitar 200 prajurit tewas. Kemenangan ini membuat benteng Jagaraga terkenal."
+    rujukanPeriode: puputan-jagaraga
+    bagian: kemenangan-jagaraga-1848
+  - pertanyaan: "Apa arti kata puputan?"
+    opsi: ["Perundingan damai", "Perang habis-habisan sampai titik darah penghabisan", "Upacara penobatan raja", "Pengungsian ke gunung"]
+    jawaban: 1
+    pembahasan: "Puputan berasal dari kata puput, artinya selesai. Puputan adalah perang habis-habisan yang dipilih daripada menyerah."
+    rujukanPeriode: puputan-jagaraga
+    bagian: puputan-jagaraga-1849
+  - pertanyaan: "Siapa jenderal Belanda yang memimpin ekspedisi besar ke Bali pada 1849?"
+    opsi: ["Andreas Victor Michiels", "Herman Willem Daendels", "Thomas Stamford Raffles", "Van der Tuuk"]
+    jawaban: 0
+    pembahasan: "Ekspedisi 1849 dipimpin Jenderal Andreas Victor Michiels. Ia kemudian tewas di Kusamba, Klungkung."
+    rujukanPeriode: puputan-jagaraga
+    bagian: puputan-jagaraga-1849

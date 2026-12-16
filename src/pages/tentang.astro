@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { data } from '../lib/data';
+const { situs, tokoh } = await data();
+const perkiraan = situs.filter((s) => s.data.koordinatPerkiraan);
+const berfoto = situs.filter((s) => s.data.fotoDulu || s.data.fotoSekarang).length;
+const berpasangan = situs.filter((s) => s.data.fotoDulu && s.data.fotoSekarang).length;
+const potret = tokoh.filter((t) => t.data.foto).length;
+---
+
+<Base
+  judul="Tentang situs ini"
+  deskripsi="Dari mana isi situs Sejarah Buleleng berasal, cara kami menulisnya, dan bagian yang masih belum lengkap."
+>
+  <article class="baca prosa">
+    <h1>Tentang situs ini</h1>
+    <p>
+      Kami membuat situs ini untuk siapa saja yang sedang mencari sejarah Buleleng, terutama pelajar dan mahasiswa yang
+      mendapat tugas sejarah lokal. Ceritanya kami bagi menjadi tujuh periode, dimulai dari prasasti Bali Kuno dan
+      berakhir di Singaraja hari ini. Setiap periode punya kuis sendiri. Ada juga profil {tokoh.length} tokoh dan peta
+      {situs.length} situs sejarah.
+    </p>
+
+    <h2 id="aturan-penulisan">Cara kami menulis</h2>
+    <p>
+      Setiap halaman diakhiri daftar rujukan. Kalau sebuah fakta hanya kami temukan di Wikipedia atau berita, rujukannya
+      juga menyebut sumber asli yang dikutip di sana. Kalau Anda mau mengutipnya untuk tugas, cek sumber asli itu dulu.
+    </p>
+    <p>
+      Sumber sejarah sering tidak sepakat soal tahun, dan kami tidak diam-diam memilih salah satunya. Sastrodiwiryo,
+      misalnya, menulis bahwa Panji Sakti berkuasa dari 1599 sampai 1680, sementara sumber lain menyebut sekitar 1660
+      sampai 1700. Tanggal pendaratan Belanda tahun 1848 juga berbeda: Pringle menulis 7 Mei, sumber lain 7 Maret. Dalam
+      kasus seperti ini kedua versi kami tulis, dan tanggalnya tidak kami jadikan soal kuis.
+    </p>
+    <p>
+      Kalimatnya sengaja pendek supaya bisa diikuti pelajar SMP. Istilah lokal seperti
+      <a href="/glosarium#tawan-karang">tawan karang</a> dan <a href="/glosarium#puputan">puputan</a> dijelaskan di
+      <a href="/glosarium">glosarium</a>.
+    </p>
+
+    <h2 id="keterbatasan">Yang belum lengkap</h2>
+    <p>
+      Ada dua sumber penting yang belum bisa kami baca: ringkasan Perang Jagaraga dari Dinas Sosial Kabupaten Buleleng dan
+      naskah lengkap kajian Swandewi dan Alit (2019) tentang perpindahan ibu kota. Keduanya tetap kami cantumkan di daftar
+      rujukan supaya bisa ditelusuri orang lain.
+    </p>
+    <p>
+      {perkiraan.length} titik di peta belum kami datangi. Letaknya kami perkirakan dari alamat atau nama wilayah, jadi
+      bisa meleset:
+      {perkiraan.map((s, i) => (
+        <>{i > 0 && ', '}<a href={`/situs/${s.id}`}>{s.data.nama}</a></>
+      ))}.
+    </p>
+    <p>
+      Kunci jawaban kuis ikut terkirim ke peramban, sehingga orang yang paham teknis bisa mengintipnya. Kuis ini cocok
+      untuk latihan, tetapi jangan dipakai sebagai ujian. Kalau guru ingin memberi nilai, penilaiannya perlu dilakukan di
+      luar situs. Skor hanya tersimpan di perangkat Anda sendiri. Kami tidak membuat akun ataupun papan peringkat.
+    </p>
+
+    <h2 id="foto">Foto</h2>
+    <p>
+      Dari {situs.length} situs, {berfoto} sudah punya foto, tapi baru {berpasangan} yang punya pasangan foto dulu dan
+      sekarang di <a href="/galeri">galeri</a>. Sisanya hanya punya satu foto, karena kami belum menemukan foto lama atau
+      foto baru yang lisensinya bebas. Ada juga potret untuk {potret} dari {tokoh.length} tokoh.
+    </p>
+    <p>
+      Semua foto kami ambil dari Wikimedia Commons. Foto lama berasal dari koleksi Tropenmuseum Amsterdam (CC BY-SA 3.0)
+      dan KITLV di Perpustakaan Universitas Leiden (CC BY 4.0). Nama fotografernya sering tidak tercatat. Foto baru dibuat
+      kontributor Wikimedia dengan lisensi CC BY-SA 3.0, CC BY-SA 4.0, atau CC BY 4.0. Beberapa potret tokoh berstatus
+      domain publik, dan litografi Michiels dari Rijksmuseum berlisensi CC0.
+    </p>
+    <p>
+      Di bawah setiap foto tertulis tahunnya, siapa pembuatnya (atau lembaga penyimpannya), lisensinya, dan tautan ke
+      halaman aslinya. Penggeser hanya kami pakai kalau kedua foto diambil dari sudut yang hampir sama. Kalau sudutnya
+      terlalu jauh berbeda, kedua foto diletakkan berdampingan.
+    </p>
+
+    <h2 id="lisensi">Lisensi</h2>
+    <p>
+      Teks di situs ini berlisensi
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" rel="license">Creative Commons Atribusi-BerbagiSerupa 4.0 Internasional (CC BY-SA 4.0)</a>.
+      Silakan salin ke lembar kerja atau slide, dan silakan diubah. Syaratnya cuma dua: sebutkan sumbernya, dan bagikan
+      hasilnya dengan lisensi yang sama.
+    </p>
+    <p>Foto tidak termasuk dalam lisensi itu. Setiap foto tetap memakai lisensi dari sumbernya masing-masing.</p>
+    <p>
+      Data peta © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ubin peta dari
+      <a href="https://openfreemap.org">OpenFreeMap</a>.
+    </p>
+
+    <h2 id="koreksi">Koreksi</h2>
+    <p>
+      Kalau Anda menemukan kesalahan, sekecil apa pun, atau punya sumber yang lebih kuat, kami ingin tahu. Masukan dari
+      pemerhati sejarah dan warga Buleleng sendiri paling kami tunggu.
+    </p>
+  </article>
+</Base>

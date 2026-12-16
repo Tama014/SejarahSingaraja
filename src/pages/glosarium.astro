@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+
+// id dipakai sebagai anchor: artikel menautkan istilah ke /glosarium#<id>.
+const istilah = [
+  ['bali-aga', 'Bali Aga', 'Sebutan untuk desa-desa Bali yang mempertahankan adat sebelum pengaruh Majapahit, misalnya Pedawa dan Sembiran.'],
+  ['bkr', 'BKR / TKR', 'Badan Keamanan Rakyat, cikal bakal tentara Indonesia pada 1945. Kemudian diganti menjadi Tentara Keamanan Rakyat (TKR).'],
+  ['blabar-agung', 'Blabar agung', 'Banjir bandang besar. Dipakai untuk menyebut banjir yang menghancurkan Buleleng pada 22 Oktober 1818.'],
+  ['catus-patha', 'Catus patha', 'Perempatan agung yang menjadi pusat tata ruang kota tradisional Bali.'],
+  ['den-bukit', 'Den Bukit', 'Sebutan lama untuk wilayah Bali Utara. Secara harfiah sering diartikan "di seberang bukit", yakni di sisi utara pegunungan.'],
+  ['gumi-panji-sakti', 'Gumi Panji Sakti', 'Julukan Buleleng, berarti "tanah Panji Sakti", merujuk pada pendiri Kerajaan Buleleng.'],
+  ['lontar', 'Lontar', 'Naskah yang ditulis di atas daun pohon lontar (siwalan). Gedong Kirtya di Singaraja menyimpan ribuan naskah lontar.'],
+  ['nica', 'NICA', 'Netherlands Indies Civil Administration, pemerintahan sipil Hindia Belanda yang datang kembali setelah Perang Dunia II.'],
+  ['nista', 'Nista mandala', 'Dalam tata ruang Bali, zona yang dianggap paling rendah atau "kotor". Pantai dan pelabuhan termasuk zona ini.'],
+  ['pasukan-goak', 'Pasukan Goak', 'Pasukan perang terlatih yang dibentuk Panji Sakti. Goak berarti burung gagak.'],
+  ['patih', 'Patih', 'Pejabat tertinggi di bawah raja, semacam perdana menteri. I Gusti Ketut Jelantik adalah patih Buleleng.'],
+  ['pax-neerlandica', 'Pax Neerlandica', 'Politik Belanda untuk menundukkan seluruh wilayah Nusantara di bawah satu kekuasaan kolonial.'],
+  ['prasasti', 'Prasasti', 'Tulisan resmi pada batu atau lempeng logam, biasanya berisi keputusan raja. Prasasti Sembiran ditulis di lempeng tembaga.'],
+  ['puputan', 'Puputan', 'Perang habis-habisan sampai titik darah penghabisan, dipilih daripada menyerah. Dari kata puput, artinya selesai.'],
+  ['puri', 'Puri', 'Istana atau kediaman raja dan keluarga bangsawan di Bali.'],
+  ['regent', 'Regent', 'Kepala daerah pribumi yang diangkat pemerintah kolonial Belanda, setara bupati.'],
+  ['saka', 'Tahun Saka', 'Sistem penanggalan yang dipakai di prasasti Bali. Tahun Saka kira-kira 78 tahun lebih awal dari tahun Masehi.'],
+  ['sunda-kecil', 'Sunda Kecil', 'Sebutan untuk gugus pulau Bali, Lombok, Sumbawa, Flores, Sumba, dan Timor. Pernah menjadi nama provinsi dengan ibu kota Singaraja.'],
+  ['swapraja', 'Swapraja', 'Daerah kerajaan yang diberi hak memerintah sendiri di bawah pengawasan pemerintah kolonial.'],
+  ['tawan-karang', 'Tawan karang', 'Hak raja Bali atas kapal yang karam di perairannya beserta muatannya. Belanda menuntut hak ini dihapus.'],
+] as const;
+---
+
+<Base judul="Glosarium" deskripsi="Penjelasan istilah lokal dan istilah sejarah yang dipakai di situs Sejarah Buleleng, seperti puri, puputan, tawan karang, dan lontar.">
+  <div class="baca">
+    <h1>Glosarium</h1>
+    <p>Istilah lokal dan istilah sejarah yang muncul di artikel, diurutkan menurut abjad.</p>
+    <dl>
+      {
+        istilah.map(([id, nama, arti]) => (
+          <div id={id} class="entri">
+            <dt>{nama}</dt>
+            <dd>{arti}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .entri {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--garis);
+    scroll-margin-top: 1rem;
+  }
+  .entri:target {
+    background: var(--garis);
+    padding-inline: 1rem;
+    border-radius: var(--radius);
+  }
+  dt {
+    font: 600 1.15rem/1.35 var(--font-judul);
+  }
+  dd {
+    margin: 0.3rem 0 0;
+  }
+</style>

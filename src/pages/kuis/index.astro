@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import { data } from '../../lib/data';
+const { periode, kuisDi } = await data();
+---
+
+<Base
+  judul="Kuis sejarah Buleleng"
+  deskripsi="Kuis pilihan ganda per periode sejarah Buleleng dan kuis campuran. Pembahasan selalu muncul, skor tersimpan di perangkat Anda."
+>
+  <div class="baca">
+    <h1>Kuis sejarah Buleleng</h1>
+    <p>
+      Kuis ini alat belajar, bukan ujian. Pembahasan selalu muncul setelah menjawab, soal boleh diulang tanpa batas, dan
+      skor hanya tersimpan di perangkat Anda sendiri. Guru dapat membagikan tautan kuis per periode langsung ke siswa.
+    </p>
+  </div>
+  <ul class="kisi daftar-polos">
+    {
+      periode.map((p) => (
+        <li class="kartu">
+          <span class="label">
+            Periode {p.data.urutan} · {p.data.labelTahun}
+          </span>
+          <a class="nama" href={`/kuis/${p.id}`}>
+            {p.data.judul}
+          </a>
+          <span class="kecil">{kuisDi(p.id).data.soal.length} soal</span>
+          <span class="kecil skor" data-skor-terbaik={p.id} hidden />
+        </li>
+      ))
+    }
+    <li class="kartu campuran">
+      <span class="label">Semua periode</span>
+      <a class="nama" href="/kuis/campuran">Kuis campuran</a>
+      <span class="kecil">10 soal acak</span>
+      <span class="kecil skor" data-skor-terbaik="campuran" hidden></span>
+    </li>
+  </ul>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-skor-terbaik]').forEach((el) => {
+    try {
+      const t = JSON.parse(localStorage.getItem(`kuis-buleleng:${el.dataset.skorTerbaik}`) ?? 'null')?.terbaik;
+      if (t) {
+        el.textContent = `Skor terbaik: ${t.skor}/${t.total}`;
+        el.hidden = false;
+      }
+    } catch {}
+  });
+</script>
+
+<style>
+  .kisi {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  .kisi li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .nama {
+    font: 600 1.15rem/1.35 var(--font-judul);
+  }
+  .skor {
+    color: var(--laut);
+  }
+  .campuran {
+    border-color: var(--bata);
+  }
+</style>

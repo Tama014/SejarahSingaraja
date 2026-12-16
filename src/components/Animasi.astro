@@ -1,0 +1,111 @@
+---
+// Animasi gulir seluruh situs (GSAP + ScrollTrigger + ScrollSmoother). Dipasang dari Base.astro.
+// Prinsip: hanya transform & opacity; tidak ada konten yang disembunyikan dengan visibility (tetap bisa difokus
+// papan ketik dan dibaca pembaca layar); semuanya mati bila pengguna meminta gerak dikurangi atau saat mencetak.
+---
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { ScrollSmoother } from 'gsap/ScrollSmoother';
+
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+  gsap.config({ nullTargetWarn: false });
+
+  const LUNAK = 'expo.out';
+
+  /** Judul beranda dan elemen [data-awal] lain: kerangka dari timeline_builder skill gsap-scrolltrigger. */
+  function pembuka() {
+    const el = gsap.utils.toArray<HTMLElement>('[data-awal]');
+    if (!el.length) return;
+    gsap
+      .timeline({ defaults: { ease: LUNAK, duration: 1.2 } })
+      .from(el, { y: 28, opacity: 0, stagger: 0.12 })
+      .from('[data-garis-awal]', { scaleX: 0, transformOrigin: 'left center', duration: 1.6, ease: 'power3.inOut' }, 0.15);
+  }
+
+  /** Blok di bawah layar pertama muncul pelan saat digulir (pola "batch" dari generate_animation). */
+  function munculSaatGulir() {
+    const blok = gsap.utils
+      .toArray<HTMLElement>('main :is(h2, h3, p, ul, ol, dl, table, figure, blockquote, .kartu, nav, astro-island, [data-muncul] > *)')
+      .filter((el) => !el.matches('[data-muncul]'));
+    const calon = blok.filter(
+      (el) => !blok.some((lain) => lain !== el && lain.contains(el)) && el.getBoundingClientRect().top > innerHeight * 0.9,
+    );
+    if (!calon.length) return;
+    gsap.set(calon, { opacity: 0, y: 32 });
+    const tampil = (b: Element[]) =>
+      gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: LUNAK, stagger: 0.07, overwrite: true });
+    ScrollTrigger.batch(calon, { start: 'top 92%', once: true, onEnter: tampil, onLeave: tampil });
+  }
+
+  /** Garis tipis di puncak layar yang terisi seiring membaca artikel. */
+  function progresBaca() {
+    if (!document.querySelector('main article')) return;
+    const bar = document.createElement('div');
+    bar.className = 'progres-baca';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.append(bar);
+    gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.4 } });
+    return () => bar.remove();
+  }
+
+  /** Penggeser foto dulu–sekarang bergoyang sekali saat pertama terlihat, sebagai petunjuk bahwa ia bisa digeser. */
+  function petunjukPenggeser() {
+    document.querySelectorAll<HTMLInputElement>('.pembanding input[type=range]').forEach((r) => {
+      const wadah = r.parentElement!;
+      const o = { v: Number(r.value) };
+      const setel = () => {
+        r.value = String(Math.round(o.v));
+        wadah.style.setProperty('--posisi', `${o.v}%`);
+      };
+      const tl = gsap
+        .timeline({ paused: true, delay: 0.2, onUpdate: setel })
+        .to(o, { v: 36, duration: 0.8, ease: 'power2.inOut' })
+        .to(o, { v: 50, duration: 1.1, ease: LUNAK });
+      ScrollTrigger.create({ trigger: wadah, start: 'top 65%', once: true, onEnter: () => tl.play() });
+      r.addEventListener('pointerdown', () => tl.kill(), { once: true });
+      r.addEventListener('keydown', () => tl.kill(), { once: true });
+    });
+  }
+
+  /**
+   * Fokus papan ketik (Tab) dan Cari di halaman (Ctrl+F) membuat peramban menggulir pembungkus ScrollSmoother,
+   * bukan jendela, sehingga elemen yang dituju tidak tampak. Geseran itu dipindahkan ke gulir jendela.
+   */
+  function jagaPembungkus(smoother: ScrollSmoother) {
+    const w = smoother.wrapper() as HTMLElement;
+    const rapikan = () => {
+      const d = w.scrollTop;
+      if (!d && !w.scrollLeft) return;
+      w.scrollTop = 0;
+      w.scrollLeft = 0;
+      smoother.scrollTop(smoother.scrollTop() + d);
+    };
+    w.addEventListener('scroll', rapikan);
+    return () => w.removeEventListener('scroll', rapikan);
+  }
+
+  const mm = gsap.matchMedia();
+  mm.add(
+    {
+      gerak: '(prefers-reduced-motion: no-preference)',
+      halus: '(hover: hover) and (pointer: fine)',
+    },
+    (ctx) => {
+      const { gerak, halus } = ctx.conditions as Record<string, boolean>;
+      if (!gerak) return;
+      // Gulir halus hanya untuk tetikus/trackpad; sentuhan tetap memakai gulir asli perangkat.
+      const smoother = halus ? ScrollSmoother.create({ smooth: 1.1, effects: false }) : null;
+      pembuka();
+      const bersih = [smoother && jagaPembungkus(smoother), progresBaca()];
+      munculSaatGulir();
+      petunjukPenggeser();
+      return () => bersih.forEach((f) => f?.());
+    },
+  );
+  document.documentElement.classList.add('animasi-siap');
+
+  // Cetak: kembalikan semua ke keadaan statis agar seluruh halaman tercetak.
+  addEventListener('beforeprint', () => mm.revert());
+</script>

@@ -1,0 +1,410 @@
+---
+import { Font } from 'astro:assets';
+import Animasi from '../components/Animasi.astro';
+import '../styles/global.css';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  jenisOg?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  /** Animasi gulir GSAP. Halaman peta mematikannya agar anggaran JavaScript peta (≤ 250 KB) tetap terpenuhi. */
+  animasi?: boolean;
+}
+const { judul, deskripsi, jenisOg = 'website', jsonLd, animasi = true } = Astro.props;
+const NAMA = 'Sejarah Buleleng';
+const judulPenuh = judul === NAMA ? NAMA : `${judul} · ${NAMA}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site);
+const gambarOg = new URL('/og.png', Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const menu = [
+  { href: '/#garis-waktu', label: 'Periode' },
+  { href: '/tokoh', label: 'Tokoh' },
+  { href: '/peta', label: 'Peta' },
+  { href: '/galeri', label: 'Galeri' },
+  { href: '/kuis', label: 'Kuis' },
+  { href: '/glosarium', label: 'Glosarium' },
+];
+const aktif = (href: string) => href !== '/#garis-waktu' && (path === href || path.startsWith(href + '/'));
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulPenuh}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={kanonik} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf8f4" />
+    <meta property="og:type" content={jenisOg} />
+    <meta property="og:site_name" content={NAMA} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={judulPenuh} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={gambarOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-lora" preload />
+    <Font cssVariable="--font-inter" preload={[{ weight: '400' }]} />
+    {
+      animasi && (
+        <script is:inline>
+          // Dipasang sebelum halaman tampil agar elemen pembuka tidak berkedip. Batas 2 detik bila GSAP gagal dimuat.
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var akar = document.documentElement;
+            akar.classList.add('animasi');
+            setTimeout(function () { akar.classList.add('animasi-siap'); }, 2000);
+          }
+        </script>
+      )
+    }
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Lewati ke konten</a>
+    <!-- Kepala tetap di luar pembungkus ScrollSmoother agar selalu terjangkau. -->
+    <header class="kepala" data-kepala>
+      <div class="wadah kepala-isi">
+        <a class="merek" href="/" aria-current={path === '/' ? 'page' : undefined}>
+          <span class="merek-tanda" aria-hidden="true"></span>Sejarah Buleleng
+        </a>
+        <nav aria-label="Menu utama">
+          <!-- Ponsel: daftar menu menjadi panel popover (native, tanpa pustaka). Layar lebar: tampil sebaris. -->
+          <button type="button" class="tombol-menu" popovertarget="menu-utama">
+            <span class="teks-buka">Menu</span><span class="teks-tutup">Tutup</span>
+            <span class="ikon-menu" aria-hidden="true"></span>
+          </button>
+          <div id="menu-utama" class="menu-panel" popover>
+            <ul class="menu">
+              {
+                menu.map((m) => (
+                  <li>
+                    <a href={m.href} aria-current={aktif(m.href) ? 'page' : undefined}>
+                      {m.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- Pembungkus untuk ScrollSmoother. Tanpa JavaScript keduanya hanya div biasa. -->
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main id="isi" class="wadah" tabindex="-1">
+          <slot />
+        </main>
+
+        <footer class="kaki">
+          <div class="wadah kaki-isi">
+            <p class="kaki-merek">Sejarah Buleleng</p>
+            <p class="kecil">
+              Kronologi, peta, dan kuis sejarah Kabupaten Buleleng, Bali. Tulisan berlisensi <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/deed.id"
+                rel="license">CC BY-SA 4.0</a
+              >; foto mengikuti lisensi sumbernya. Peta: © kontributor OpenStreetMap, ubin OpenFreeMap.
+            </p>
+            <ul class="daftar-polos kaki-tautan">
+              <li><a href="/tentang">Tentang &amp; metode</a></li>
+              <li><a href="/glosarium">Glosarium</a></li>
+              <li><a href="/kuis/campuran">Kuis campuran</a></li>
+            </ul>
+          </div>
+        </footer>
+      </div>
+    </div>
+    {animasi && <Animasi />}
+    <script>
+      // Kepala bersembunyi saat menggulir ke bawah dan kembali saat menggulir ke atas.
+      const kepala = document.querySelector<HTMLElement>('[data-kepala]')!;
+      const menu = document.getElementById('menu-utama')!;
+      const terbuka = () => menu.matches(':popover-open');
+      let lalu = scrollY;
+      addEventListener(
+        'scroll',
+        () => {
+          const y = scrollY;
+          kepala.classList.toggle('bergulir', y > 8);
+          if (Math.abs(y - lalu) < 6) return;
+          kepala.classList.toggle('sembunyi', !terbuka() && y > lalu && y > 160);
+          lalu = y;
+        },
+        { passive: true },
+      );
+      // Tautan ke bagian di halaman yang sama (mis. Periode di beranda) tidak memuat ulang: tutup panelnya.
+      menu.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('a') && terbuka()) menu.hidePopover();
+      });
+      matchMedia('(min-width: 48rem)').addEventListener('change', (e) => e.matches && terbuka() && menu.hidePopover());
+    </script>
+  </body>
+</html>
+
+<style>
+  .lewati {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 30;
+    padding: 0.6rem 1rem;
+    background: var(--tinta);
+    color: var(--kertas);
+    border-radius: var(--radius);
+  }
+  .lewati:focus {
+    top: 1rem;
+  }
+  .kepala {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 19;
+    background: color-mix(in srgb, var(--kertas) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition:
+      transform 420ms var(--ease-keluar),
+      border-color var(--transisi);
+  }
+  .kepala.bergulir {
+    border-bottom-color: var(--garis);
+  }
+  .kepala.sembunyi:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+  }
+  #smooth-content {
+    padding-top: var(--tinggi-kepala);
+  }
+  .kepala-isi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    height: var(--tinggi-kepala);
+  }
+  .merek {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    font: 600 1.0625rem/1 var(--font-judul);
+    letter-spacing: -0.01em;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .merek-tanda {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bata);
+  }
+  .tombol-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    margin-right: -0.5rem;
+    padding: 0 0.5rem 0 0.75rem;
+    background: none;
+    border: 0;
+    font: 500 var(--fs-tombol) / 1 var(--font-isi);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+  .teks-tutup,
+  .kepala:has(:popover-open) .teks-buka {
+    display: none;
+  }
+  .kepala:has(:popover-open) .teks-tutup {
+    display: inline;
+  }
+  .ikon-menu {
+    position: relative;
+    width: 18px;
+    height: 8px;
+  }
+  .ikon-menu::before,
+  .ikon-menu::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition:
+      translate var(--transisi),
+      rotate var(--transisi);
+  }
+  .ikon-menu::before {
+    top: 0;
+  }
+  .ikon-menu::after {
+    bottom: 0;
+  }
+  .kepala:has(:popover-open) .ikon-menu::before {
+    translate: 0 3.25px;
+    rotate: 45deg;
+  }
+  .kepala:has(:popover-open) .ikon-menu::after {
+    translate: 0 -3.25px;
+    rotate: -45deg;
+  }
+  /* Panel menu ponsel: lembar penuh di bawah kepala. */
+  .menu-panel {
+    position: fixed;
+    inset: var(--tinggi-kepala) 0 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0.5rem var(--tepi) 3rem;
+    border: 0;
+    border-top: 1px solid var(--garis);
+    background: var(--kertas);
+    color: var(--tinta);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 320ms var(--ease-keluar),
+      translate 320ms var(--ease-keluar),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+  .menu-panel:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .menu-panel:popover-open {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.75rem;
+    border-bottom: 1px solid var(--garis);
+    font: 500 1.5rem/1.2 var(--font-judul);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .menu a::after {
+    content: '→';
+    font: 400 1.125rem/1 var(--font-isi);
+    color: var(--abu);
+  }
+  .menu a[aria-current='page'] {
+    color: var(--bata);
+  }
+  @media (min-width: 48rem) {
+    .tombol-menu {
+      display: none;
+    }
+    .menu-panel {
+      display: block;
+      position: static;
+      padding: 0;
+      border: 0;
+      background: none;
+      overflow: visible;
+      opacity: 1;
+      translate: none;
+    }
+    .menu {
+      display: flex;
+      gap: 1.75rem;
+    }
+    .menu a {
+      position: relative;
+      min-height: 44px;
+      border: 0;
+      font: 400 var(--fs-tombol) / 1 var(--font-isi);
+      color: var(--abu);
+      white-space: nowrap;
+    }
+    .menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transisi);
+    }
+    .menu a:hover,
+    .menu a[aria-current='page'] {
+      color: var(--tinta);
+    }
+    .menu a:hover::after,
+    .menu a[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+  }
+  @media print {
+    .kepala {
+      display: none;
+    }
+    #smooth-content {
+      padding-top: 0;
+    }
+  }
+  main {
+    padding-block: clamp(2rem, 1rem + 3vw, 4rem) 1rem;
+  }
+  .kaki {
+    margin-top: var(--jarak-bagian);
+    border-top: 1px solid var(--garis);
+    padding-block: 2.5rem 3rem;
+  }
+  .kaki-isi {
+    display: grid;
+    gap: 0.75rem 3rem;
+  }
+  @media (min-width: 48rem) {
+    .kaki-isi {
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+    }
+  }
+  .kaki-isi p {
+    margin: 0;
+  }
+  .kaki-merek {
+    font: 600 1rem/1.4 var(--font-judul);
+  }
+  .kaki-isi .kecil {
+    max-width: 52ch;
+  }
+  .kaki-tautan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0;
+    font-size: var(--fs-kecil);
+  }
+  .kaki-tautan a {
+    display: inline-block;
+    padding-block: 0.7rem;
+    color: var(--tinta);
+  }
+</style>

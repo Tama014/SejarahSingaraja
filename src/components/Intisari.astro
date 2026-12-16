@@ -1,0 +1,27 @@
+---
+interface Props {
+  teks: string;
+}
+const { teks } = Astro.props;
+---
+
+<aside class="intisari" aria-label="Intisari">
+  <p class="label">Intisari</p>
+  <p>{teks}</p>
+</aside>
+
+<style>
+  .intisari {
+    border-left: 1px solid var(--bata);
+    padding: 0.1rem 0 0.1rem 1.5rem;
+    margin: 0 0 2.75rem;
+  }
+  .intisari p:last-child {
+    margin: 0;
+    font-size: var(--fs-intisari);
+    line-height: 1.6;
+  }
+  .label {
+    margin-bottom: 0.5rem;
+  }
+</style>

@@ -1,0 +1,261 @@
+/*
+ * Token desain. Semua warna & ukuran hanya ditulis di sini; komponen memakai var().
+ * Gaya minimalis: satu latar, satu warna teks, satu aksen (Bata). Laut hanya untuk makna "benar" di kuis.
+ * Bidang berwarna dan kotak kartu diganti ruang kosong dan garis rambut.
+ * Kontras terhadap Kertas: Tinta 16.4:1, Bata 6.5:1, Laut 7.2:1, Abu 6.1:1.
+ */
+:root {
+  --kertas: #faf8f4;
+  --tinta: #1c1a17;
+  --bata: #9a3b26;
+  --laut: #1f5a6b;
+  --garis: #e4dfd6;
+  --abu: #645d54;
+
+  --font-judul: var(--font-lora), Georgia, serif;
+  --font-isi: var(--font-inter), system-ui, sans-serif;
+
+  --fs-raksasa: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem); /* 40 → 76 px, judul beranda */
+  --fs-h1: clamp(2rem, 1.5rem + 2.2vw, 3rem); /* 32 → 48 px */
+  --fs-h2: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); /* 24 → 30 px */
+  --fs-h3: 1.25rem;
+  --fs-isi: 1.125rem; /* 18 px */
+  --fs-intisari: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* 19 → 22 px */
+  --fs-kecil: 0.875rem; /* 14 px */
+  --fs-tombol: 0.9375rem; /* 15 px */
+  --fs-label: 0.75rem; /* 12 px, huruf kapital berjarak */
+  --fs-tahun: 0.8125rem; /* 13 px, huruf kapital berjarak */
+
+  --lebar-baca: 66ch;
+  --lebar-situs: 72rem;
+  --radius: 2px;
+  --jarak-bagian: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --ease-keluar: cubic-bezier(0.22, 1, 0.36, 1);
+  --transisi: 240ms var(--ease-keluar);
+  --tepi: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+  --tinggi-kepala: 3.5rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --tinggi-kepala: 4rem;
+  }
+}
+/* Lompatan tautan jangkar tidak tertutup kepala yang tetap di atas. */
+[id] {
+  scroll-margin-top: calc(var(--tinggi-kepala) + 1.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--kertas);
+  color: var(--tinta);
+  font: 400 var(--fs-isi) / 1.75 var(--font-isi);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--tinta);
+  color: var(--kertas);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-judul);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0 0 0.6em;
+}
+h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: var(--fs-h2);
+  margin-top: 2.2em;
+}
+h3 {
+  font-size: var(--fs-h3);
+  margin-top: 1.8em;
+}
+p,
+ul,
+ol {
+  margin: 0 0 1.2em;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--bata);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--transisi), color var(--transisi);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.wadah {
+  max-width: var(--lebar-situs);
+  margin-inline: auto;
+  padding-inline: var(--tepi);
+}
+.baca {
+  max-width: var(--lebar-baca);
+}
+.bagian {
+  margin-block: var(--jarak-bagian);
+}
+
+.kecil {
+  font-size: var(--fs-kecil);
+  color: var(--abu);
+  line-height: 1.6;
+}
+.label {
+  font: 500 var(--fs-label) / 1.4 var(--font-isi);
+  color: var(--abu);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.7em 1.4em;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radius);
+  background: var(--tinta);
+  color: var(--kertas);
+  font: 500 var(--fs-tombol) / 1.2 var(--font-isi);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--transisi),
+    border-color var(--transisi),
+    color var(--transisi);
+}
+.tombol:hover {
+  background: var(--bata);
+  border-color: var(--bata);
+}
+.tombol.garis {
+  background: transparent;
+  color: var(--tinta);
+}
+.tombol.garis:hover {
+  background: var(--tinta);
+  color: var(--kertas);
+}
+
+/* "Kartu" minimalis: bukan kotak, hanya garis rambut di atas dan ruang kosong. */
+.kartu {
+  border-top: 1px solid var(--garis);
+  padding: 1.5rem 0 0;
+}
+
+.daftar-polos {
+  list-style: none;
+  padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tabel dalam artikel Markdown */
+.prosa table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+  margin-bottom: 1.6em;
+}
+.prosa th,
+.prosa td {
+  border-bottom: 1px solid var(--garis);
+  padding: 0.65em 0.75em 0.65em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prosa th {
+  font: 500 var(--fs-label) / 1.4 var(--font-isi);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--abu);
+}
+.prosa blockquote {
+  margin: 0 0 1.4em;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--tinta);
+  color: var(--abu);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Target tautan "Lewati ke konten": menerima fokus tanpa cincin fokus di seluruh area konten. */
+main:focus {
+  outline: none;
+}
+
+/*
+ * Animasi (lihat components/Animasi.astro). Kelas .animasi dipasang skrip sebaris di <head> hanya bila
+ * pengguna tidak meminta gerak dikurangi. Elemen [data-awal] disembunyikan sampai GSAP mengambil alih
+ * (.animasi-siap), atau paling lambat 2 detik bila skrip gagal dimuat.
+ */
+.animasi:not(.animasi-siap) [data-awal] {
+  opacity: 0;
+}
+.progres-baca {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 2px;
+  background: var(--bata);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@media print {
+  .progres-baca {
+    display: none;
+  }
+}

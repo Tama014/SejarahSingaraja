@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Foto {
+  berkas: ImageMetadata;
+  alt: string;
+  tahun: string | number;
+  sumber: string;
+  lisensi: string;
+  urlSumber?: string;
+}
+interface Props {
+  nama: string;
+  dulu: Foto;
+  sekarang: Foto;
+  sebanding: boolean;
+  /** Foto pertama di layar (elemen LCP): muat segera, prioritas tinggi. */
+  utama?: boolean;
+}
+const { nama, dulu, sekarang, sebanding, utama = false } = Astro.props;
+const muat = utama ? { loading: 'eager' as const, fetchpriority: 'high' as const } : { loading: 'lazy' as const };
+const lebar = [480, 800, 1200];
+const sizes = '(min-width: 72rem) 68ch, 100vw';
+---
+
+<figure class="pembanding">
+  {
+    sebanding ? (
+      <div class="tumpuk" style="--posisi: 50%">
+        <Image src={sekarang.berkas} alt={sekarang.alt} widths={lebar} sizes={sizes} format="avif" {...muat} />
+        <Image class="atas" src={dulu.berkas} alt={dulu.alt} widths={lebar} sizes={sizes} format="avif" {...muat} />
+        <span class="tanda kiri" aria-hidden="true">{dulu.tahun}</span>
+        <span class="tanda kanan" aria-hidden="true">{sekarang.tahun}</span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          aria-label={`Penggeser perbandingan foto ${nama}: kiri ${dulu.tahun}, kanan ${sekarang.tahun}`}
+        />
+      </div>
+    ) : (
+      <div class="bersebelahan">
+        <Image src={dulu.berkas} alt={dulu.alt} widths={lebar} sizes="(min-width: 48rem) 34ch, 100vw" format="avif" {...muat} />
+        <Image src={sekarang.berkas} alt={sekarang.alt} widths={lebar} sizes="(min-width: 48rem) 34ch, 100vw" format="avif" {...muat} />
+      </div>
+    )
+  }
+  <figcaption class="kecil">
+    {
+      [dulu, sekarang].map((f, i) => (
+        <span>
+          <strong>{i === 0 ? 'Dulu' : 'Sekarang'} ({f.tahun})</strong>: {f.urlSumber ? <a href={f.urlSumber}>{f.sumber}</a> : f.sumber}, {f.lisensi}.{' '}
+        </span>
+      ))
+    }
+  </figcaption>
+</figure>
+
+<script>
+  // Native <input type=range>: role slider, aria-valuenow, panah papan ketik, dan sentuhan sudah bawaan peramban.
+  document.querySelectorAll<HTMLInputElement>('.pembanding input[type=range]').forEach((r) =>
+    r.addEventListener('input', () => r.parentElement!.style.setProperty('--posisi', `${r.value}%`)),
+  );
+</script>
+
+<style>
+  .pembanding {
+    margin: 0 0 2rem;
+  }
+  .tumpuk {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tumpuk :global(img) {
+    width: 100%;
+  }
+  .tumpuk :global(.atas) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(0 calc(100% - var(--posisi)) 0 0);
+  }
+  .tumpuk::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--posisi);
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--kertas);
+    pointer-events: none;
+  }
+  .tanda {
+    position: absolute;
+    top: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--tinta);
+    color: var(--kertas);
+    font: 500 var(--fs-kecil) / 1.4 var(--font-isi);
+  }
+  .kiri {
+    left: 0.6rem;
+  }
+  .kanan {
+    right: 0.6rem;
+  }
+  input[type='range'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .tumpuk:has(input:focus-visible) {
+    outline: 3px solid var(--laut);
+    outline-offset: 2px;
+  }
+  .bersebelahan {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 48rem) {
+    .bersebelahan {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .bersebelahan :global(img) {
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: 0.6rem;
+  }
+  figcaption span {
+    display: block;
+  }
+</style>

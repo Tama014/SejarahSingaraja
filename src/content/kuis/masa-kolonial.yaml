@@ -1,0 +1,50 @@
+periode: masa-kolonial
+soal:
+  - pertanyaan: "Mengapa Belanda memilih raja dari keturunan Panji Sakti setelah Perang Jagaraga?"
+    opsi: ["Karena ia paling kaya", "Karena rakyat Buleleng dianggap lebih mudah tunduk pada keturunan Panji Sakti", "Karena ia lahir di Belanda", "Karena ia memenangkan pemilihan umum"]
+    jawaban: 1
+    pembahasan: "Belanda menilai rakyat Buleleng lebih mudah tunduk bila dipimpin keturunan Panji Sakti, pendiri kerajaan mereka."
+    rujukanPeriode: masa-kolonial
+    bagian: mencari-pemimpin-setelah-perang
+  - pertanyaan: "Apa arti nama Puri Anyar Sukasada?"
+    opsi: ["Puri lama Sukasada", "Puri baru Sukasada", "Puri di tepi laut", "Puri milik Belanda"]
+    jawaban: 1
+    pembahasan: "Anyar berarti baru. Puri ini dibangun Anak Agung Made Rai sekitar 500 meter di selatan bekas Puri Sukasada lama."
+    rujukanPeriode: masa-kolonial
+    bagian: mencari-pemimpin-setelah-perang
+  - pertanyaan: "Apa dampak jalan utama baru buatan Belanda terhadap tata kota Singaraja?"
+    opsi: ["Poros kota bergeser dari catus patha ke arah kantor pemerintah Belanda", "Kota dipindahkan ke Sukasada", "Pelabuhan ditutup", "Semua pura dipindahkan ke gunung"]
+    jawaban: 0
+    pembahasan: "Semula pusat kota adalah catus patha atau perempatan agung. Jalan baru membuat poros kota mengarah ke kantor Belanda, sehingga pelabuhan mudah dipantau."
+    rujukanPeriode: masa-kolonial
+    bagian: singaraja-di-bawah-belanda
+  - pertanyaan: "Mengapa barang dari kapal besar diangkut ke dermaga Buleleng dengan perahu kecil?"
+    opsi: ["Kapal besar dilarang masuk oleh raja", "Laut di sekitar pelabuhan tidak terlalu dalam", "Dermaganya terbuat dari bambu", "Agar bebas pajak"]
+    jawaban: 1
+    pembahasan: "Laut di Pelabuhan Buleleng tidak terlalu dalam. Kapal besar berlabuh di tengah laut, lalu barang diangkut dengan perahu kecil."
+    rujukanPeriode: masa-kolonial
+    bagian: pelabuhan-buleleng-gerbang-bali
+  - pertanyaan: "Relief di Pura Meduwe Karang yang terkenal menggambarkan apa?"
+    opsi: ["Pria bersepeda", "Kapal uap Belanda", "Pesawat terbang", "Raja menunggang gajah"]
+    jawaban: 0
+    pembahasan: "Relief itu menggambarkan pria bersepeda, diyakini seniman Belanda W.O.J. Nieuwenkamp yang menjelajahi Bali dengan sepeda."
+    rujukanPeriode: masa-kolonial
+    bagian: pura-dengan-relief-sepeda-dan-mobil
+  - pertanyaan: "Apa fungsi utama Gedong Kirtya di Singaraja?"
+    opsi: ["Benteng pertahanan", "Tempat penyimpanan naskah lontar", "Kantor pabean", "Sekolah guru"]
+    jawaban: 1
+    pembahasan: "Gedong Kirtya menyimpan naskah lontar, prasasti lempeng tembaga, dan naskah kertas beraksara Bali."
+    rujukanPeriode: masa-kolonial
+    bagian: gedong-kirtya-dan-dunia-lontar
+  - pertanyaan: "Apa jabatan yang diberikan Belanda kepada I Gusti Putu Jelantik pada 1929?"
+    opsi: ["Gubernur", "Regent", "Residen", "Patih"]
+    jawaban: 1
+    pembahasan: "I Gusti Putu Jelantik diangkat sebagai regent Buleleng, kepala daerah pribumi di bawah pengawasan Belanda."
+    rujukanPeriode: masa-kolonial
+    bagian: regent-dari-keturunan-panji-sakti
+  - pertanyaan: "Nyoman Rai Srimben dari Singaraja adalah ibu dari tokoh nasional siapa?"
+    opsi: ["Mohammad Hatta", "Soekarno", "I Gusti Ngurah Rai", "Ki Hajar Dewantara"]
+    jawaban: 1
+    pembahasan: "Nyoman Rai Srimben menikah dengan Raden Soekemi. Putra mereka, Soekarno, lahir di Surabaya dan menjadi Presiden pertama Indonesia."
+    rujukanPeriode: masa-kolonial
+    bagian: singaraja-dan-keluarga-bung-karno

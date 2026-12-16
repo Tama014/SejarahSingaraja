@@ -1,0 +1,52 @@
+---
+interface Sumber {
+  judul: string;
+  penulis?: string;
+  penerbit?: string;
+  tahun?: string | number;
+  url?: string;
+  catatan?: string;
+}
+interface Props {
+  sumber: Sumber[];
+}
+const { sumber } = Astro.props;
+// Disusun sebagai satu string agar tidak ada spasi liar di antara tautan dan tanda baca.
+const depan = (s: Sumber) => (s.penulis ? `${s.penulis}${s.tahun ? ` (${s.tahun})` : ''}. ` : '');
+const ekor = (s: Sumber) => `${s.penerbit ? `. ${s.penerbit}` : ''}${!s.penulis && s.tahun ? `, ${s.tahun}` : ''}.`;
+---
+
+<section class="sumber" aria-labelledby="judul-sumber">
+  <h2 id="judul-sumber">Rujukan</h2>
+  <ol>
+    {
+      sumber.map((s) => (
+        <li>{depan(s)}{s.url ? <a href={s.url} rel="noopener">{s.judul}</a> : <cite>{s.judul}</cite>}{ekor(s)}{s.catatan && <span class="kecil"> {s.catatan}</span>}</li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .sumber {
+    border-top: 1px solid var(--garis);
+    margin-top: 3rem;
+    padding-top: 0.5rem;
+  }
+  h2 {
+    margin-top: 1rem;
+    font-size: var(--fs-h3);
+  }
+  ol {
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: 1.4rem;
+  }
+  li {
+    margin-bottom: 0.6em;
+    overflow-wrap: anywhere;
+  }
+  cite {
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import GarisWaktu from '../components/GarisWaktu.astro';
+import { data } from '../lib/data';
+
+const { periode, tokoh, situs, kuis } = await data();
+const jumlahSoal = kuis.reduce((n, k) => n + k.data.soal.length, 0);
+const pintu = [
+  { href: '/peta', judul: 'Peta situs sejarah', ket: `${situs.length} tempat bersejarah, dapat disaring per periode` },
+  { href: '/tokoh', judul: 'Tokoh', ket: `${tokoh.length} profil, dari Ki Barak Panji sampai Anak Agung Panji Tisna` },
+  { href: '/galeri', judul: 'Galeri dulu dan sekarang', ket: 'Foto arsip berdampingan dengan rupa tempatnya kini' },
+  { href: '/kuis', judul: 'Kuis', ket: `${jumlahSoal} soal pilihan ganda, lengkap dengan pembahasan` },
+];
+---
+
+<Base
+  judul="Sejarah Buleleng"
+  deskripsi="Sejarah Kabupaten Buleleng, Bali, dalam tujuh periode: dari prasasti Bali Kuno, Kerajaan Buleleng dan Puputan Jagaraga, hingga Singaraja hari ini. Lengkap dengan peta dan kuis."
+>
+  <section class="pembuka" aria-labelledby="judul-beranda">
+    <p class="label" data-awal>Kabupaten Buleleng · Bali Utara</p>
+    <h1 id="judul-beranda" data-awal>Sejarah Buleleng, dari Den Bukit hingga hari ini</h1>
+    <span class="garis-pembuka" data-garis-awal aria-hidden="true"></span>
+    <div class="pembuka-bawah">
+      <p class="lead" data-awal>
+        Kerajaan Panji Sakti, perang melawan Belanda di Jagaraga, dan Singaraja yang pernah menjadi ibu kota Bali dan
+        Sunda Kecil. Telusuri tujuh periodenya, dari prasasti tertua sampai hari ini.
+      </p>
+      <div class="aksi" data-awal>
+        <a class="tombol" href={`/periode/${periode[0].id}`}>Mulai dari periode pertama</a>
+        <a class="tautan-tenang" href="#garis-waktu">Lihat garis waktu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="garis-waktu">
+    <h2 id="garis-waktu" class="judul-bagian">Garis waktu</h2>
+    <GarisWaktu periode={periode} />
+  </section>
+
+  <section class="bagian" aria-labelledby="jelajahi">
+    <h2 id="jelajahi" class="judul-bagian">Jelajahi lebih jauh</h2>
+    <ul class="indeks daftar-polos" data-muncul>
+      {
+        pintu.map((x) => (
+          <li>
+            <a href={x.href}>
+              <span class="indeks-judul">{x.judul}</span>
+              <span class="indeks-ket">{x.ket}</span>
+              <span class="panah" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .pembuka {
+    padding-block: clamp(2rem, 1rem + 6vw, 7rem) 0;
+  }
+  h1 {
+    font-size: var(--fs-raksasa);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    margin: 1.25rem 0 0;
+  }
+  .garis-pembuka {
+    display: block;
+    height: 1px;
+    margin-block: clamp(2rem, 1rem + 3vw, 3.5rem);
+    background: var(--tinta);
+  }
+  .pembuka-bawah {
+    display: grid;
+    gap: 1.5rem 4rem;
+    align-items: end;
+  }
+  @media (min-width: 60rem) {
+    .pembuka-bawah {
+      grid-template-columns: minmax(0, 36rem) auto;
+      justify-content: space-between;
+    }
+  }
+  .lead {
+    font-size: var(--fs-intisari);
+    line-height: 1.65;
+    color: var(--abu);
+    margin: 0;
+  }
+  .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+  }
+  .tautan-tenang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: var(--fs-tombol);
+    color: var(--tinta);
+  }
+  .judul-bagian {
+    margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .indeks {
+    margin: 0;
+    border-top: 1px solid var(--garis);
+  }
+  .indeks a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--garis);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  @media (min-width: 48rem) {
+    .indeks a {
+      grid-template-columns: minmax(0, 22rem) 1fr auto;
+      align-items: baseline;
+    }
+  }
+  .indeks-judul {
+    font: 600 1.375rem/1.3 var(--font-judul);
+    letter-spacing: -0.01em;
+  }
+  .indeks-ket {
+    font-size: 1rem;
+    color: var(--abu);
+    grid-column: 1;
+  }
+  @media (min-width: 48rem) {
+    .indeks-ket {
+      grid-column: auto;
+    }
+  }
+  .panah {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.25rem;
+    color: var(--abu);
+    transition:
+      transform var(--transisi),
+      color var(--transisi);
+  }
+  @media (min-width: 48rem) {
+    .panah {
+      grid-column: 3;
+    }
+  }
+  .indeks a:hover .indeks-judul {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .indeks a:hover .panah {
+    transform: translateX(6px);
+    color: var(--bata);
+  }
+</style>

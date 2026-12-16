@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Kuis from '../../components/Kuis.svelte';
+import { data } from '../../lib/data';
+import { siapkanSoal } from '../../lib/kuis';
+
+const { kuis, periodeById } = await data();
+const soal = siapkanSoal(kuis, periodeById);
+---
+
+<Base judul="Kuis campuran" deskripsi="Kuis campuran 10 soal acak dari semua periode sejarah Buleleng, lengkap dengan pembahasan.">
+  <p class="label"><a href="/kuis">Kuis</a> · Semua periode</p>
+  <h1>Kuis campuran</h1>
+  <p class="baca kecil">Sepuluh soal diambil acak dari {soal.length} soal di ketujuh periode. Setiap percobaan mendapat soal berbeda.</p>
+  <Kuis client:visible soal={soal} kunci="campuran" jumlah={10} />
+  <noscript><p class="kartu">Kuis membutuhkan JavaScript. Aktifkan JavaScript di peramban untuk mengerjakannya.</p></noscript>
+</Base>

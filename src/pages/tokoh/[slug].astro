@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Intisari from '../../components/Intisari.astro';
+import DaftarSumber from '../../components/DaftarSumber.astro';
+import Foto from '../../components/Foto.astro';
+import { data, type Tokoh } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const { tokoh } = await data();
+  return tokoh.map((t) => ({ params: { slug: t.id }, props: { t } }));
+}
+interface Props {
+  t: Tokoh;
+}
+const { t } = Astro.props;
+const { periodeById } = await data();
+const { Content } = await render(t);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: t.data.nama,
+  description: t.data.intisari,
+  inLanguage: 'id',
+  about: { '@type': 'Person', name: t.data.nama, jobTitle: t.data.peran },
+  url: new URL(`/tokoh/${t.id}`, Astro.site).href,
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+};
+---
+
+<Base judul={t.data.nama} deskripsi={t.data.intisari} jenisOg="article" jsonLd={jsonLd}>
+  <article class="baca">
+    <p class="label"><a href="/tokoh">Tokoh</a> · {t.data.peran}</p>
+    <h1>{t.data.nama}</h1>
+    {t.data.foto && <Foto foto={t.data.foto} label="Foto" potret />}
+    <dl class="fakta">
+      <dt>Peran</dt>
+      <dd>{t.data.peran}</dd>
+      <dt>Masa hidup / berkuasa</dt>
+      <dd>{t.data.masaAktif}</dd>
+      <dt>Muncul di periode</dt>
+      <dd>
+        {
+          t.data.periodeTerkait.map((s, i) => (
+            <>{i > 0 && ', '}<a href={`/periode/${s}`}>{periodeById.get(s)!.data.judul}</a></>
+          ))
+        }
+      </dd>
+    </dl>
+    <Intisari teks={t.data.intisari} />
+    <div class="prosa">
+      <Content />
+    </div>
+    <DaftarSumber sumber={t.data.sumber} />
+  </article>
+</Base>
+
+<style>
+  article {
+    display: flow-root;
+  }
+  .fakta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.25rem;
+    font-size: 1rem;
+    margin: 0 0 1.75rem;
+  }
+  dt {
+    color: var(--abu);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 30rem) {
+    .fakta {
+      grid-template-columns: 1fr;
+    }
+    dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

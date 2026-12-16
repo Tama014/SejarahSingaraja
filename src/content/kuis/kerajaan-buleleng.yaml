@@ -1,0 +1,50 @@
+periode: kerajaan-buleleng
+soal:
+  - pertanyaan: "Siapa nama kecil pendiri Kerajaan Buleleng?"
+    opsi: ["Ki Barak Panji", "Ki Punggakan Gendis", "Gusti Lanang Dauh", "Pasek Gobleg"]
+    jawaban: 0
+    pembahasan: "Pendiri Kerajaan Buleleng bernama kecil Ki Barak Panji. Kelak ia bergelar I Gusti Anglurah Panji Sakti."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: putra-raja-yang-dikirim-ke-utara
+  - pertanyaan: "Ki Barak Panji adalah putra raja dari kerajaan mana?"
+    opsi: ["Majapahit", "Gelgel", "Mengwi", "Blambangan"]
+    jawaban: 1
+    pembahasan: "Ki Barak Panji adalah putra Dalem Sagening, raja Gelgel di Klungkung."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: putra-raja-yang-dikirim-ke-utara
+  - pertanyaan: "Ke desa mana Ki Barak Panji dikirim saat berumur 12 tahun?"
+    opsi: ["Desa Jagaraga", "Desa Sembiran", "Desa Panji", "Desa Sangsit"]
+    jawaban: 2
+    pembahasan: "Ia dikirim ke Desa Panji, kampung halaman ibunya, Si Luh Pasek. Di sana ia disambut kakeknya, Pasek Gobleg."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: putra-raja-yang-dikirim-ke-utara
+  - pertanyaan: "Mengapa Sukasada dianggap strategis sebagai pusat kerajaan?"
+    opsi: ["Dekat pelabuhan dagang besar", "Dikelilingi desa-desa padat penduduk tempat pasukan mudah dikumpulkan", "Terletak di tepi Danau Tamblingan", "Dilindungi benteng buatan Belanda"]
+    jawaban: 1
+    pembahasan: "Sukasada dikelilingi desa-desa Bali Aga yang padat, seperti Bantang Banua, Sangket, Bakung, dan Panji. Dari sana pasukan mudah dikumpulkan."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: dari-panji-ke-sukasada
+  - pertanyaan: "Apa nama pasukan perang terlatih yang dibentuk Panji Sakti?"
+    opsi: ["Pasukan Goak", "Pasukan Pecalang", "Pasukan Bugis", "Pasukan Jagaraga"]
+    jawaban: 0
+    pembahasan: "Panji Sakti membentuk Pasukan Goak. Goak berarti burung gagak."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: pasukan-goak-dan-ekspedisi-blambangan
+  - pertanyaan: "Wilayah di luar Bali mana yang diserang Panji Sakti bersama Pasukan Goak?"
+    opsi: ["Lombok", "Makassar", "Blambangan", "Sumbawa"]
+    jawaban: 2
+    pembahasan: "Panji Sakti menyerang Blambangan di ujung timur Jawa. Putranya, Ki Gusti Danurdresta, gugur dalam ekspedisi itu."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: pasukan-goak-dan-ekspedisi-blambangan
+  - pertanyaan: "Apa arti nama Singaraja?"
+    opsi: ["Kota di tepi laut", "Raja singa", "Tanah Panji Sakti", "Istana di atas bukit"]
+    jawaban: 1
+    pembahasan: "Singaraja berasal dari bahasa Sanskerta singha (singa) dan raja, artinya raja singa."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: singaraja-ibu-kota-baru
+  - pertanyaan: "Apa arti julukan Buleleng, Gumi Panji Sakti?"
+    opsi: ["Tanah Panji Sakti", "Laut Panji Sakti", "Istana Panji Sakti", "Pasukan Panji Sakti"]
+    jawaban: 0
+    pembahasan: "Gumi berarti tanah atau bumi. Gumi Panji Sakti berarti tanah Panji Sakti, merujuk pada pendiri Kerajaan Buleleng."
+    rujukanPeriode: kerajaan-buleleng
+    bagian: warisan-panji-sakti

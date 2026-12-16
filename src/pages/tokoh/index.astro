@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { data } from '../../lib/data';
+const { periode, tokohDi } = await data();
+---
+
+<Base
+  judul="Tokoh sejarah Buleleng"
+  deskripsi="Profil tokoh-tokoh sejarah Buleleng: raja, patih, pejuang, dan tokoh budaya dari abad ke-17 hingga abad ke-20."
+>
+  <h1>Tokoh sejarah Buleleng</h1>
+  <p class="baca">Tokoh dikelompokkan menurut periode pertama tempat mereka berperan. Masa hidup yang tidak pasti ditulis apa adanya.</p>
+  {
+    periode.map((p) => {
+      const daftar = tokohDi(p.id).filter((t) => t.data.periodeTerkait[0] === p.id);
+      return (
+        daftar.length > 0 && (
+          <section aria-labelledby={`p-${p.id}`}>
+            <h2 id={`p-${p.id}`}>
+              <a href={`/periode/${p.id}`}>{p.data.judul}</a>
+            </h2>
+            <ul class="kisi daftar-polos">
+              {daftar.map((t) => (
+                <li class="kartu">
+                  <a class="nama" href={`/tokoh/${t.id}`}>
+                    {t.data.nama}
+                  </a>
+                  <span class="kecil">
+                    {t.data.peran} · {t.data.masaAktif}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      );
+    })
+  }
+</Base>
+
+<style>
+  .kisi {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  .nama {
+    display: block;
+    font: 600 1.1rem/1.35 var(--font-judul);
+    margin-bottom: 0.25rem;
+  }
+</style>

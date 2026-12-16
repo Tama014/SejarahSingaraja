@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import GarisWaktu from '../../components/GarisWaktu.astro';
+import { data } from '../../lib/data';
+const { periode } = await data();
+---
+
+<Base judul="Tujuh periode sejarah" deskripsi="Daftar tujuh periode sejarah Kabupaten Buleleng, dari Bali Kuno hingga sekarang.">
+  <h1>Tujuh periode sejarah Buleleng</h1>
+  <GarisWaktu periode={periode} />
+</Base>

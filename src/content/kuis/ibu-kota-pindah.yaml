@@ -1,0 +1,50 @@
+periode: ibu-kota-pindah
+soal:
+  - pertanyaan: "Ke kota mana ibu kota Provinsi Bali dipindahkan dari Singaraja?"
+    opsi: ["Gianyar", "Denpasar", "Tabanan", "Klungkung"]
+    jawaban: 1
+    pembahasan: "Ibu kota Provinsi Bali dipindahkan secara bertahap dari Singaraja ke Denpasar antara 1958 dan 1960."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: ibu-kota-pindah-ke-denpasar
+  - pertanyaan: "Faktor apa saja yang melatarbelakangi perpindahan ibu kota, menurut kajian Swandewi dan Alit?"
+    opsi: ["Politik, geografis, dan ekonomi", "Bencana alam saja", "Perintah Belanda", "Perang saudara"]
+    jawaban: 0
+    pembahasan: "Kajian tersebut menyebut tiga latar belakang: faktor politik, geografis, dan ekonomi."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: ibu-kota-pindah-ke-denpasar
+  - pertanyaan: "Ke mana pelabuhan utama Bali berpindah setelah ibu kota pindah dari Singaraja?"
+    opsi: ["Padangbai", "Gilimanuk", "Benoa", "Celukan Bawang"]
+    jawaban: 2
+    pembahasan: "Pelabuhan utama ikut pindah ke Benoa. Sejak itu Pelabuhan Buleleng terus meredup."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: dampak-bagi-singaraja
+  - pertanyaan: "Julukan apa yang diberikan kepada kawasan bekas Pelabuhan Buleleng pada 1970-an?"
+    opsi: ["Pelabuhan Emas", "Pelabuhan Sampah", "Pelabuhan Singa", "Pelabuhan Bugis"]
+    jawaban: 1
+    pembahasan: "Abrasi dan sampah dari Sungai Buleleng membuat kawasan ini dijuluki Pelabuhan Sampah."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: dampak-bagi-singaraja
+  - pertanyaan: "Bangunan bekas kantor perusahaan pelayaran KPM di Pelabuhan Buleleng kini menjadi apa?"
+    opsi: ["Museum Soenda Ketjil", "Gedong Kirtya", "Kantor Bupati", "Hotel"]
+    jawaban: 0
+    pembahasan: "Bekas kantor KPM direvitalisasi dan diresmikan sebagai Museum Soenda Ketjil pada 2018."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: menata-ulang-bekas-pelabuhan
+  - pertanyaan: "Singaraja kini dijuluki sebagai kota apa?"
+    opsi: ["Kota pahlawan", "Kota pendidikan", "Kota pelabuhan", "Kota seribu pura"]
+    jawaban: 1
+    pembahasan: "Singaraja dijuluki kota pendidikan. Salah satu penandanya adalah Universitas Pendidikan Ganesha (Undiksha)."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: singaraja-kota-pendidikan
+  - pertanyaan: "Siapa yang memberi nama kawasan wisata Lovina?"
+    opsi: ["I Gusti Ketut Pudja", "Anak Agung Panji Tisna", "W.O.J. Nieuwenkamp", "I Gusti Ketut Jelantik"]
+    jawaban: 1
+    pembahasan: "Anak Agung Panji Tisna membangun penginapan di Tukad Cebol pada 1953 dan menamai kawasan itu Lovina."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: lovina-dan-pariwisata-bali-utara
+  - pertanyaan: "Apa semboyan Kabupaten Buleleng?"
+    opsi: ["Singa Ambara Raja", "Bhinneka Tunggal Ika", "Gumi Panji Sakti", "Dharma Agung"]
+    jawaban: 0
+    pembahasan: "Semboyan Buleleng adalah Singa Ambara Raja. Gumi Panji Sakti adalah julukannya, bukan semboyan."
+    rujukanPeriode: ibu-kota-pindah
+    bagian: buleleng-hari-ini

@@ -1,0 +1,297 @@
+---
+import type { Periode, Situs } from '../lib/data';
+interface Props {
+  situs: Situs[];
+  periode: Periode[];
+}
+const { situs, periode } = Astro.props;
+const namaPeriode = new Map(periode.map((p) => [p.id, p.data.judul]));
+const titik = situs.map((s) => ({
+  slug: s.id,
+  nama: s.data.nama,
+  ringkas: s.data.ringkas,
+  koordinat: s.data.koordinat,
+  periode: s.data.periodeTerkait,
+  namaPeriode: s.data.periodeTerkait.map((p) => namaPeriode.get(p)).join(', '),
+}));
+---
+
+<div class="peta-blok">
+  <nav class="saring" aria-label="Saring situs per periode">
+    <a href="/peta" data-periode="" aria-current="true">Semua periode</a>
+    {
+      periode.map((p) => (
+        <a href={`/peta?periode=${p.id}`} data-periode={p.id}>
+          {p.data.urutan}. {p.data.judul}
+        </a>
+      ))
+    }
+  </nav>
+  <p class="kecil" id="status-saring" role="status" aria-live="polite">Menampilkan {situs.length} situs.</p>
+
+  <div id="peta" class="peta" aria-label="Peta interaktif situs sejarah di Kabupaten Buleleng" role="region">
+    <p class="peta-pesan">Peta dimuat saat bagian ini tampil di layar. Daftar situs lengkap ada di bawah peta.</p>
+  </div>
+
+  <h2 id="daftar-situs">Daftar situs</h2>
+  <ol class="daftar-situs daftar-polos">
+    {
+      titik.map((t) => (
+        <li data-periode={t.periode.join(' ')}>
+          <a href={`/situs/${t.slug}`} class="nama">
+            {t.nama}
+          </a>
+          <span class="kecil">{t.namaPeriode}</span>
+          <p>{t.ringkas}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script type="application/json" id="data-situs" set:html={JSON.stringify(titik)} />
+
+<script>
+  // ?url: hanya alamat berkas, sehingga CSS peta tidak ikut dipasang di <head> sejak awal.
+  import cssPeta from 'maplibre-gl/dist/maplibre-gl.css?url';
+  type Titik ={ slug: string; nama: string; ringkas: string; koordinat: [number, number]; periode: string[]; namaPeriode: string };
+  const titik: Titik[] = JSON.parse(document.getElementById('data-situs')!.textContent!);
+  const wadahPeta = document.getElementById('peta')!;
+  const status = document.getElementById('status-saring')!;
+  const tautan = [...document.querySelectorAll<HTMLAnchorElement>('.saring a')];
+  const item = [...document.querySelectorAll<HTMLLIElement>('.daftar-situs li')];
+  const penanda = new Map<string, HTMLElement>();
+
+  function terapkan(periode: string) {
+    let n = 0;
+    for (const li of item) {
+      const cocok = !periode || li.dataset.periode!.split(' ').includes(periode);
+      li.hidden = !cocok;
+      if (cocok) n++;
+    }
+    for (const t of titik) {
+      const el = penanda.get(t.slug);
+      if (el) el.style.display = !periode || t.periode.includes(periode) ? '' : 'none';
+    }
+    tautan.forEach((a) => a.setAttribute('aria-current', String(a.dataset.periode === periode)));
+    status.textContent = `Menampilkan ${n} situs.`;
+  }
+
+  let pilihan = new URLSearchParams(location.search).get('periode') ?? '';
+  if (!tautan.some((a) => a.dataset.periode === pilihan)) pilihan = '';
+  terapkan(pilihan);
+
+  tautan.forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      pilihan = a.dataset.periode!;
+      const url = new URL(location.href);
+      if (pilihan) url.searchParams.set('periode', pilihan);
+      else url.searchParams.delete('periode');
+      history.replaceState(null, '', url);
+      terapkan(pilihan);
+    }),
+  );
+
+  // Pustaka peta (~220 KB brotli) baru diunduh ketika peta masuk layar.
+  async function muatPeta() {
+    try {
+      const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: cssPeta });
+      const [{ default: maplibregl }] = await Promise.all([
+        import('maplibre-gl'),
+        new Promise((ok, gagal) => {
+          css.onload = ok;
+          css.onerror = gagal;
+          document.head.append(css);
+        }),
+      ]);
+      wadahPeta.replaceChildren();
+      const peta = new maplibregl.Map({
+        container: wadahPeta,
+        style: 'https://tiles.openfreemap.org/styles/liberty',
+        bounds: [
+          [114.43, -8.37],
+          [115.45, -8.03],
+        ],
+        fitBoundsOptions: { padding: 16 },
+        cooperativeGestures: true,
+        attributionControl: { compact: true },
+        locale: {
+          'Map.Title': 'Peta situs sejarah Buleleng',
+          'NavigationControl.ZoomIn': 'Perbesar',
+          'NavigationControl.ZoomOut': 'Perkecil',
+          'Popup.Close': 'Tutup',
+          'AttributionControl.ToggleAttribution': 'Tampilkan atribusi',
+          'CooperativeGesturesHandler.WindowsHelpText': 'Tekan Ctrl sambil menggulir untuk memperbesar peta',
+          'CooperativeGesturesHandler.MacHelpText': 'Tekan ⌘ sambil menggulir untuk memperbesar peta',
+          'CooperativeGesturesHandler.MobileHelpText': 'Gunakan dua jari untuk menggeser peta',
+        },
+      });
+      peta.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+      peta.on('error', (e) => console.warn('Peta:', e.error?.message));
+
+      for (const t of titik) {
+        const tombol = document.createElement('button');
+        tombol.type = 'button';
+        tombol.className = 'penanda';
+        tombol.setAttribute('aria-label', t.nama);
+        const isi = document.createElement('div');
+        isi.className = 'popup';
+        const judul = document.createElement('strong');
+        judul.textContent = t.nama;
+        const per = document.createElement('span');
+        per.textContent = t.namaPeriode;
+        const p = document.createElement('p');
+        p.textContent = t.ringkas;
+        const a = document.createElement('a');
+        a.href = `/situs/${t.slug}`;
+        a.textContent = 'Buka halaman situs';
+        isi.append(judul, per, p, a);
+        const lokasi: [number, number] = [t.koordinat[1], t.koordinat[0]];
+        const popup = new maplibregl.Popup({ offset: 14, maxWidth: '280px' }).setDOMContent(isi).setLngLat(lokasi);
+        // Popup dikelola sendiri (bukan Marker.setPopup): bawaan MapLibre membuka lewat keypress lalu
+        // langsung menutupnya lagi lewat klik dari tombol yang sama, sehingga Enter tidak berfungsi.
+        tombol.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popup.isOpen() ? popup.remove() : popup.addTo(peta);
+        });
+        // Wadah popup dibuat ulang setiap dibuka, jadi pendengar Escape dipasang saat 'open'.
+        popup.on('open', () =>
+          popup.getElement().addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              popup.remove();
+              tombol.focus();
+            }
+          }),
+        );
+        new maplibregl.Marker({ element: tombol }).setLngLat(lokasi).addTo(peta);
+        penanda.set(t.slug, tombol);
+      }
+      terapkan(pilihan);
+    } catch (err) {
+      console.error(err);
+      wadahPeta.innerHTML =
+        '<p class="peta-pesan">Peta tidak dapat dimuat, mungkin karena koneksi terputus. Muat ulang halaman, atau jelajahi semua situs lewat daftar di bawah.</p>';
+    }
+  }
+
+  new IntersectionObserver(
+    (entri, pengamat) => {
+      if (entri.some((e) => e.isIntersecting)) {
+        pengamat.disconnect();
+        muatPeta();
+      }
+    },
+    { rootMargin: '200px' },
+  ).observe(wadahPeta);
+</script>
+
+<style>
+  .saring {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .saring a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    font: 500 var(--fs-tombol) / 1.2 var(--font-isi);
+    color: var(--tinta);
+    text-decoration: none;
+    transition: background var(--transisi), border-color var(--transisi);
+  }
+  .saring a:hover {
+    border-color: var(--bata);
+  }
+  .saring a[aria-current='true'] {
+    background: var(--bata);
+    border-color: var(--bata);
+    color: var(--kertas);
+  }
+  .peta {
+    aspect-ratio: 4 / 3;
+    max-height: 70vh;
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--garis);
+    background: var(--garis);
+    overflow: hidden;
+    position: relative;
+  }
+  @media (min-width: 48rem) {
+    .peta {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .peta-pesan {
+    padding: 1.25rem;
+    margin: 0;
+    color: var(--abu);
+    font-size: 1rem;
+  }
+  .daftar-situs {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .daftar-situs li {
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+  }
+  .daftar-situs .nama {
+    display: block;
+    font: 600 1.1rem/1.35 var(--font-judul);
+  }
+  .daftar-situs p {
+    margin: 0.4rem 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  /* Area sentuh 44px; lingkaran yang terlihat tetap 22px. */
+  .peta :global(.penanda) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .peta :global(.penanda)::before {
+    content: '';
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 3px solid var(--kertas);
+    background: var(--bata);
+    box-shadow: 0 0 0 1px var(--bata);
+  }
+  .peta :global(.penanda:focus-visible) {
+    outline: 3px solid var(--laut);
+    outline-offset: -6px;
+  }
+  .peta :global(.popup) {
+    font: 400 0.95rem/1.5 var(--font-isi);
+    color: var(--tinta);
+  }
+  .peta :global(.popup strong) {
+    display: block;
+    font: 600 1.05rem/1.3 var(--font-judul);
+  }
+  .peta :global(.popup span) {
+    color: var(--abu);
+    font-size: var(--fs-kecil);
+  }
+  .peta :global(.popup p) {
+    margin: 0.35rem 0;
+  }
+</style>

@@ -1,0 +1,288 @@
+---
+import type { Periode } from '../lib/data';
+interface Props {
+  periode: Periode[];
+}
+const { periode } = Astro.props;
+---
+
+<!--
+  Jalur mendatar yang digeser sendiri, terpisah dari gulir halaman: jari (geser asli + snap), seret tetikus,
+  tombol panah, papan ketik (fokus jalur lalu ← →, atau Tab ke tautan). Gulir vertikal melewatinya begitu saja.
+-->
+<div class="garis-waktu-bingkai" data-garis-waktu>
+  <div class="kendali">
+    <p class="petunjuk" id="petunjuk-garis-waktu">Geser ke samping untuk melihat ketujuh periode.</p>
+    <div class="arah" hidden>
+      <button type="button" data-arah="-1" aria-controls="jalur-garis-waktu" aria-label="Periode sebelumnya">←</button>
+      <button type="button" data-arah="1" aria-controls="jalur-garis-waktu" aria-label="Periode berikutnya">→</button>
+    </div>
+  </div>
+  <div class="jalur">
+    <span class="garis-maju" aria-hidden="true"></span>
+    <div
+      class="gulir"
+      id="jalur-garis-waktu"
+      tabindex="0"
+      role="region"
+      aria-label="Garis waktu tujuh periode"
+      aria-describedby="petunjuk-garis-waktu"
+    >
+      <ol class="garis-waktu" data-muncul>
+        {
+          periode.map((p) => (
+            <li>
+              <span class="tahun">{p.data.labelTahun}</span>
+              <a href={`/periode/${p.id}`} class="judul">
+                <span class="nomor">{String(p.data.urutan).padStart(2, '0')}</span>
+                {p.data.judul}
+              </a>
+              <p>{p.data.ringkas}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-garis-waktu]').forEach((bingkai) => {
+    const gulir = bingkai.querySelector<HTMLElement>('.gulir')!;
+    const kartu = [...gulir.querySelectorAll<HTMLElement>('li')];
+    const tombol = [...bingkai.querySelectorAll<HTMLButtonElement>('[data-arah]')];
+    bingkai.querySelector<HTMLElement>('.arah')!.hidden = false;
+
+    const maks = () => gulir.scrollWidth - gulir.clientWidth;
+    const langkah = () => (kartu[1] ? kartu[1].offsetLeft - kartu[0].offsetLeft : gulir.clientWidth);
+    const ke = (i: number) => {
+      gulir.classList.remove('diseret');
+      gulir.scrollTo({ left: Math.max(0, Math.min(maks(), i * langkah())) });
+    };
+
+    // Garis bata terisi mengikuti posisi geser; tombol di ujung ditandai nonaktif (tetap bisa difokus).
+    const perbarui = () => {
+      const m = maks();
+      const x = gulir.scrollLeft;
+      bingkai.style.setProperty('--maju', String(m > 0 ? x / m : 1));
+      tombol[0].setAttribute('aria-disabled', String(x <= 2));
+      tombol[1].setAttribute('aria-disabled', String(x >= m - 2));
+    };
+    gulir.addEventListener('scroll', perbarui, { passive: true });
+    addEventListener('resize', perbarui);
+    perbarui();
+
+    tombol.forEach((t) =>
+      t.addEventListener('click', () => {
+        if (t.getAttribute('aria-disabled') === 'true') return;
+        ke(Math.round(gulir.scrollLeft / langkah()) + Number(t.dataset.arah));
+      }),
+    );
+
+    // Seret dengan tetikus. Sentuhan dan pena memakai geser asli peramban.
+    let tekan = false;
+    let seret = false;
+    let x0 = 0;
+    let gulir0 = 0;
+    gulir.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      tekan = true;
+      seret = false;
+      x0 = e.clientX;
+      gulir0 = gulir.scrollLeft;
+    });
+    gulir.addEventListener('pointermove', (e) => {
+      if (!tekan) return;
+      const dx = e.clientX - x0;
+      if (!seret && Math.abs(dx) > 6) {
+        seret = true;
+        gulir.setPointerCapture(e.pointerId);
+        gulir.classList.add('diseret');
+      }
+      if (seret) gulir.scrollLeft = gulir0 - dx;
+    });
+    const lepas = (e: PointerEvent) => {
+      if (!tekan) return;
+      tekan = false;
+      if (!seret) return;
+      // Lepas: meluncur ke kartu terdekat, condong ke arah seretan bila cukup jauh.
+      const dx = e.clientX - x0;
+      const posisi = gulir.scrollLeft / langkah();
+      ke(Math.abs(dx) > 40 ? (dx < 0 ? Math.ceil(posisi) : Math.floor(posisi)) : Math.round(posisi));
+    };
+    gulir.addEventListener('pointerup', lepas);
+    gulir.addEventListener('pointercancel', lepas);
+    // Seretan bukan klik: jangan membuka tautan kartu yang kebetulan berada di bawah kursor.
+    gulir.addEventListener(
+      'click',
+      (e) => {
+        if (!seret) return;
+        e.preventDefault();
+        e.stopPropagation();
+        seret = false;
+      },
+      true,
+    );
+    gulir.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+</script>
+
+<style>
+  .kendali {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .arah {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .arah[hidden] {
+    display: none;
+  }
+  .arah button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--garis);
+    border-radius: 50%;
+    background: none;
+    font: 400 1.125rem/1 var(--font-isi);
+    color: var(--tinta);
+    cursor: pointer;
+    transition:
+      border-color var(--transisi),
+      background-color var(--transisi),
+      color var(--transisi);
+  }
+  .arah button:hover {
+    border-color: var(--tinta);
+  }
+  .arah button:active {
+    background: var(--tinta);
+    color: var(--kertas);
+  }
+  .arah button[aria-disabled='true'] {
+    color: var(--garis);
+    border-color: var(--garis);
+    background: none;
+    cursor: default;
+  }
+
+  .jalur {
+    position: relative;
+    /* jalur menjorok sampai tepi wadah agar kartu berikutnya terlihat mengintip */
+    margin-inline: calc(-1 * var(--tepi));
+  }
+  .gulir {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 10px var(--tepi) 1.5rem;
+    scroll-padding-inline: var(--tepi);
+  }
+  .gulir::-webkit-scrollbar {
+    display: none;
+  }
+  .gulir:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (pointer: coarse) {
+    .gulir {
+      scroll-snap-type: x mandatory;
+    }
+  }
+  @media (pointer: fine) {
+    .gulir {
+      cursor: grab;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gulir {
+      scroll-behavior: smooth;
+    }
+  }
+  .gulir.diseret {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    user-select: none;
+  }
+  /* Garis aksen yang terisi mengikuti posisi geser. */
+  .garis-maju {
+    position: absolute;
+    top: 10px;
+    left: var(--tepi);
+    right: var(--tepi);
+    height: 1px;
+    background: var(--bata);
+    transform: scaleX(var(--maju, 0));
+    transform-origin: left;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .garis-waktu {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(19rem, 72vw);
+    gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+    width: max-content;
+    list-style: none;
+    margin: 0;
+    padding: 2rem 0 0;
+    border-top: 1px solid var(--garis);
+  }
+  li {
+    position: relative;
+    scroll-snap-align: start;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(-2rem - 4px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+  .tahun {
+    display: block;
+    font: 500 var(--fs-tahun) / 1.4 var(--font-isi);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--abu);
+  }
+  .judul {
+    display: block;
+    font: 600 1.3rem/1.3 var(--font-judul);
+    letter-spacing: -0.01em;
+    color: var(--tinta);
+    text-decoration-color: transparent;
+    margin: 0.5rem 0;
+    padding-block: 0.15rem;
+  }
+  .judul:hover {
+    text-decoration-color: currentColor;
+  }
+  .nomor {
+    display: block;
+    margin-bottom: 0.15rem;
+    font: 400 var(--fs-kecil) / 1.4 var(--font-isi);
+    font-variant-numeric: tabular-nums;
+    color: var(--bata);
+  }
+  p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--abu);
+  }
+  .petunjuk {
+    font-size: var(--fs-kecil);
+  }
+</style>

@@ -1,0 +1,44 @@
+periode: sunda-kecil
+soal:
+  - pertanyaan: "Kota mana yang menjadi ibu kota Provinsi Sunda Kecil setelah proklamasi?"
+    opsi: ["Denpasar", "Mataram", "Singaraja", "Kupang"]
+    jawaban: 2
+    pembahasan: "Singaraja dipilih sebagai ibu kota Provinsi Sunda Kecil, salah satu dari delapan provinsi pertama Indonesia."
+    rujukanPeriode: sunda-kecil
+    bagian: ibu-kota-provinsi-sunda-kecil
+  - pertanyaan: "Siapa gubernur pertama Provinsi Sunda Kecil?"
+    opsi: ["I Gusti Ketut Pudja", "I Gusti Ngurah Rai", "Anak Agung Panji Tisna", "I Gusti Putu Jelantik"]
+    jawaban: 0
+    pembahasan: "Presiden Soekarno menunjuk I Gusti Ketut Pudja, wakil Sunda Kecil di PPKI, sebagai gubernur pertama."
+    rujukanPeriode: sunda-kecil
+    bagian: ibu-kota-provinsi-sunda-kecil
+  - pertanyaan: "Apa yang dilakukan pemuda Singaraja di Pelabuhan Buleleng pada 27 Oktober 1945?"
+    opsi: ["Menyambut kapal Sekutu", "Menurunkan bendera Belanda dan mengibarkan Merah Putih", "Membakar gudang pelabuhan", "Mengungsi ke Denpasar"]
+    jawaban: 1
+    pembahasan: "Setelah awak kapal Abraham Grijns menurunkan Merah Putih, para pemuda menurunkan bendera Belanda dan mengibarkan Merah Putih kembali."
+    rujukanPeriode: sunda-kecil
+    bagian: insiden-bendera-di-pelabuhan-buleleng
+  - pertanyaan: "Siapa pemuda Singaraja yang gugur dalam insiden bendera di Pelabuhan Buleleng?"
+    opsi: ["Gde Muka", "I Made Putu", "I Ketut Merta", "Anang Ramli"]
+    jawaban: 2
+    pembahasan: "I Ketut Merta dari Banjar Liligundi gugur ditembak dari atas kapal Belanda."
+    rujukanPeriode: sunda-kecil
+    bagian: insiden-bendera-di-pelabuhan-buleleng
+  - pertanyaan: "Monumen apa yang didirikan untuk mengenang insiden bendera di Pelabuhan Buleleng?"
+    opsi: ["Monumen Yudha Mandala Tama", "Monumen Bajra Sandhi", "Monumen Perang Jagaraga", "Monumen Margarana"]
+    jawaban: 0
+    pembahasan: "Monumen Yudha Mandala Tama berdiri di bekas Pelabuhan Buleleng. Wujudnya pemuda memegang tiang bendera."
+    rujukanPeriode: sunda-kecil
+    bagian: insiden-bendera-di-pelabuhan-buleleng
+  - pertanyaan: "Apa yang terjadi pada Gubernur Pudja setelah NICA menduduki Singaraja?"
+    opsi: ["Ia diangkat menjadi raja", "Ia ditangkap dan dibawa ke Denpasar", "Ia pindah ke Jakarta untuk berunding", "Ia memimpin pasukan di Margarana"]
+    jawaban: 1
+    pembahasan: "Rumah gubernur digerebek, lalu Pudja dan pejabat lain ditangkap dan dibawa ke Denpasar. Pemerintahan Republik di Sunda Kecil pun lumpuh."
+    rujukanPeriode: sunda-kecil
+    bagian: sekutu-nica-dan-penangkapan-gubernur
+  - pertanyaan: "Undang-undang nomor berapa yang membentuk Daerah Tingkat I Bali, NTB, dan NTT?"
+    opsi: ["UU No. 1 Tahun 1945", "UU No. 64 Tahun 1958", "UU No. 22 Tahun 1948", "UU No. 5 Tahun 1974"]
+    jawaban: 1
+    pembahasan: "UU No. 64 Tahun 1958 membagi wilayah Sunda Kecil menjadi tiga provinsi. Provinsi Bali resmi terbentuk pada 14 Agustus 1958."
+    rujukanPeriode: sunda-kecil
+    bagian: lahirnya-provinsi-bali
